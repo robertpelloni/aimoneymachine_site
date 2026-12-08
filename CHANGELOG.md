@@ -1,5 +1,32 @@
 # Changelog
 
+
+## [2.0.49] - 2026-12-08
+
+### Added
+- **Article + Breadcrumb JSON-LD schema** on all 403 posts (theme functions.php, utf8-safe):
+  - Article: headline, description, datePublished, dateModified, author, publisher, mainEntityOfPage, image
+  - BreadcrumbList: Home > Category > Post
+  - Guarded encoding (wp_check_invalid_utf8 + wp_json_encode result check) so invalid UTF-8 can never emit empty schema blocks
+- **AI Money Machine SVG logo** (assets/logo.svg) — gold-gradient wordmark matching the dark/gold wealth theme
+  - Wired into Article schema publisher.logo (was a 404 hardcoded PNG path)
+  - Registered as WP attachment #6163 and set as site_icon (was unset)
+
+### Fixed
+- **Internal link canonicalization** — permalink structure is /%postname% (no trailing slash), so every trailing-slash internal link was a 301 redirect hop:
+  - 403 post bodies normalized (normalize_slashes.php)
+  - Pages, nav menu items, and options normalized (normalize_slashes2.php)
+  - Block-theme wp_navigation JSON url attrs normalized (normalize_slashes4.php)
+  - 2 broken nav menu items with EMPTY URLs (Services) now point at /ai-automation-services
+  - Result: all 6 nav links + 2142 internal links resolve 200 with zero redirect hops
+- **Broken internal links** — checked all 2,142 internal links; 3 dead paths (/resources/ai-automation-roadmap.pdf, /docs/getting-started, /community) retargeted to /blog (fix_broken_links.php)
+
+### Verified
+- Article schema + BreadcrumbList render on live posts (checked with curl -L; trailing-slash URLs 301, so bare curl gives false negatives)
+- Schema logo URL returns 200
+- All 9 AIM services + 4 core services healthy; homepage 200 (0.22s)
+- Sitemap: 404 post URLs, 8 page URLs, robots.txt correct
+
 ## [2.0.41] - 2026-12-08
 
 ### Added
