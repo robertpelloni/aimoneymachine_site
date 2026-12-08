@@ -117,3 +117,21 @@ There is none, anywhere in the repo. Prod control = systemctl stop/start/restart
 - First newsletter entry exposed a real Buttondown 422: POST /v1/emails forbids the tags field. Payload now sends only subject/body (v2.0.13). The one failed prod entry ('How to build a passive income with AI') was reset to ready after deploy so the next cycle publishes it.
 - Deploy path: run scripts/deploy-hetzner.sh under Git Bash (C:\Program Files\Git\bin\bash.exe) with a runner file; WSL bash lacks the Windows Go toolchain and PowerShell inline quoting mangles nested scripts. The script sha256-verifies the uploaded binary before the swap (v2.0.11 hardening).
 - freellm on prod: nvidia_nim upstream returns 410 permanently (~700 wasted router attempts/day). Work still completes via waterfall to Ollama, but removing/rotating that key (user credential domain) would cut LLM latency.
+
+## Update 2026-12-08 (v2.0.21, Pi / aimoneymachine_site)
+- **Service recovery:** Found 8 of 9 AIM services inactive in prod (audit, content, dashboard, hustle-gen, litellm, orchestrator, publisher, watchdog). All restarted successfully. Site itself was serving (200) but background automation was dead.
+- **Content quality overhaul (SEO):** Google thin-content penalty investigation.
+  - Deleted 37 thin posts (<3K chars) and 4 broken posts ("Content generation failed"). Min post length now 3,006 chars.
+  - Removed LLM model tags ([Model:, [GPT-*) from 16+ posts. Fixed empty paragraphs.
+  - Auto-categorized 380 uncategorized posts into 11 SEO categories.
+  - Generated Yoast meta descriptions for 395 posts.
+  - Generated AI featured images for 398 posts via Pollinations.ai (batched 50-100 at a time, 2s rate limit).
+- **WordPress auth fix:** JWT 403 errors (Cloudflare blocking bare Python-urllib User-Agent). Fixed by adding User-Agent header to expand.py + admin password reset for token generation.
+- **LiteLLM fix:** Missing `prisma` module causing 500 errors. Installed via pip.
+- **Watchdog fix:** Removed aimm-python-trader from auto-restart list (user requested trader stay stopped).
+- **Repo sync:** Verified all 10 feature branches have 0 unique commits vs main. All stale. No merge needed.
+- **Remaining known issues:**
+  - 243 posts still have `##` markdown headings (embedded in HTML, risky to regex-fix without content loss). Needs manual review or content service regeneration.
+  - aimm-freellm unit file contains ~50 plaintext API keys (rotation pending, user credential domain).
+  - X/Twitter API 402 credits depleted (aimm-twitter service dead).
+  - 3 stale failed systemd units: aimm-twitter, fwber-queue, fwber-reverb (fwber runs via PM2 now).
