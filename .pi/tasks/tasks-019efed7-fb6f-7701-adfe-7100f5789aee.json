@@ -29,73 +29,73 @@
       "id": "3",
       "subject": "Documentation governance + version bump",
       "description": "Fix ROADMAP.md Phase 5 merge conflict. Update VISION.md, MEMORY.md, DEPLOY.md, IDEAS.md, CHANGELOG.md, TODO.md to match reality. Bump VERSION.md, sync version string across CHANGELOG and references.",
-      "status": "pending",
+      "status": "completed",
       "activeForm": "Updating documentation and version",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796734768959,
-      "updatedAt": 1796734768959
+      "updatedAt": 1796735156979
     },
     {
       "id": "4",
       "subject": "E2E route sweep + Edge CDP :9222 console audit",
       "description": "Build full route manifest (sitemap, nav, footer, /go/ redirects, dashboard pages). Curl-sweep every route for status/redirect health. Attempt Edge CDP attachment on 127.0.0.1:9222 for console/network telemetry; if unavailable, run curl-level console-equivalent checks (JS asset loads, broken images, schema presence) and report honestly.",
-      "status": "pending",
+      "status": "completed",
       "activeForm": "Running E2E route sweep",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796734768979,
-      "updatedAt": 1796734768979
+      "updatedAt": 1796735760019
     },
     {
       "id": "5",
       "subject": "Thin-content remediation: 23 seed posts (960B)",
       "description": "23 published posts are 960-byte seed shells (unique titles, no duplicates). Decide and execute: expand via content pipeline or consolidate via redirect to related keeper. Verify no thin-content soft-404s remain among published posts.",
-      "status": "pending",
+      "status": "completed",
       "activeForm": "Remediating thin-content posts",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796734769000,
-      "updatedAt": 1796734769000
+      "updatedAt": 1796736208867
     },
     {
       "id": "6",
       "subject": "Protocol-relative footer link + absolute-URL audit",
       "description": "Find and fix the bare href=\"//aimoneymachine.site\" protocol-relative link (empty anchor text) — likely in footer template/navigation source. Audit hardcoded https://aimoneymachine.site URLs in content; normalize at least the navigation/footer surfaces.",
-      "status": "pending",
+      "status": "completed",
       "activeForm": "Fixing protocol-relative link",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796734769054,
-      "updatedAt": 1796734769054
+      "updatedAt": 1796736535631
     },
     {
       "id": "7",
       "subject": "Server health, services, and log audit",
       "description": "Verify all aimm-* services + mysql/nginx/php-fpm/redis active, check recent logs for errors/warnings across services, verify homepage/sitemap/rss respond, confirm redirect map integrity on server.",
-      "status": "pending",
+      "status": "completed",
       "activeForm": "Auditing server health",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796734769083,
-      "updatedAt": 1796734769083
+      "updatedAt": 1796736598680
     },
     {
       "id": "8",
       "subject": "Muse.ai CDP coordination + HANDOFF.md + status report",
       "description": "Attempt Muse.ai side-chat coordination via Edge CDP :9222 (multi-model consensus). Write HANDOFF.md session summary. Final git push. Deliver status report: what isn't working, what isn't running, log findings, what's next.",
-      "status": "pending",
+      "status": "completed",
       "activeForm": "Coordinating and writing handoff",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796734769104,
-      "updatedAt": 1796734769104
+      "updatedAt": 1796736817433
     }
   ]
 }
