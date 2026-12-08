@@ -1,0 +1,50 @@
+<p>AI in manufacturing has moved from pilot projects to production lines. Two applications dominate the real-world deployments: predictive maintenance, which fixes machines before they break, and quality control, which catches defects as they happen rather than after the batch ships. Both use the same core technology stack — sensors, machine learning models, and integrated alerting — and both deliver measurable returns within months of deployment. This guide covers how each works, what to deploy first, and how to avoid the failure modes that stall most initiatives.</p>
+
+<h2>Predictive Maintenance: Fix Before Failure</h2>
+<p>Traditional maintenance runs on one of two schedules: fix it when it breaks (reactive) or fix it on a calendar regardless of condition (preventive). Both waste money — reactive maintenance pays the full cost of unplanned downtime, and preventive maintenance replaces parts with useful life remaining. Predictive maintenance replaces the schedule with a condition signal.</p>
+
+<h3>How It Works</h3>
+<p>Sensors on the equipment continuously measure vibration, temperature, acoustic emissions, power draw, pressure, and oil condition. Those streams feed machine learning models trained to recognize the signature of degradation: a bearing that vibrates differently at specific frequencies, a motor that draws more current under the same load, a spindle whose temperature drifts up over weeks.</p>
+<p>The model output is a <strong>remaining useful life</strong> estimate — not just "this machine is failing" but "this machine will fail in approximately 3–4 weeks." That lead time is what makes the economics work: maintenance can be scheduled into a planned window, parts ordered ahead, and production resequenced without emergency stoppages.</p>
+
+<h3>Model Approaches</h3>
+<ul>
+  <li><strong>Anomaly detection</strong> (isolation forests, autoencoders): learn normal behavior from healthy-machine data and flag deviations. Requires no failure examples, which is ideal because failures are rare.</li>
+  <li><strong>Supervised classification</strong> (gradient boosting, random forests): trained on labeled failure history to classify current condition. More precise, but needs documented failure events.</li>
+  <li><strong>Survival and regression models</strong>: predict remaining useful life directly from degradation curves. The most actionable output, and the hardest to train well.</li>
+</ul>
+<p>Start with anomaly detection. It sidesteps the "we have almost no failure labels" problem that stalls most first deployments, and it surfaces unexpected failure modes that rule-based thresholds would miss.</p>
+
+<h3>The Economics</h3>
+<p>Unplanned downtime in manufacturing typically costs tens of thousands of dollars per hour. A predictive system that prevents even one multi-hour line stoppage per quarter usually pays for its entire first-year deployment. The compounding benefit is inventory: when failures are predicted rather than discovered, spare-parts stock shrinks and maintenance labor is scheduled instead of scrambled.</p>
+
+<h2>Quality Control: Detect Defects as They Happen</h2>
+<p>AI-powered quality control replaces spot-check sampling with continuous inspection. Computer vision models examine every part, every weld, every printed label — at line speed, without fatigue, and without the drift in attention that affects human inspectors.</p>
+
+<h3>How It Works</h3>
+<p>Industrial cameras capture images at defined trigger points along the line. A deep learning model — typically a convolutional network or vision transformer — classifies each item as good or defective and can localize the defect (crack, misalignment, missing component, surface blemish). The system rejects the item automatically or flags the station for adjustment.</p>
+<p>The training loop matters more than the model architecture. Start with a few hundred labeled images per defect class, deploy, and use the production disagreements to expand the dataset. Modern approaches like active learning prioritize labeling the images the model is least certain about, which compresses the path to accuracy.</p>
+
+<h3>Beyond Vision</h3>
+<p>Quality control is not only visual. Acoustic inspection catches bearing and cutting-tool wear; spectral analysis verifies material composition; sensor-fusion models combine vibration, temperature, and acoustic data to detect process drift before defects appear at all. The mature quality system predicts defects the way predictive maintenance predicts failures — by recognizing the conditions that precede them.</p>
+
+<h2>Integrated Implementation: What to Deploy First</h2>
+<ol>
+  <li><strong>Pick the highest-cost asset class</strong> for predictive maintenance — the line where downtime hurts most. Breadth later.</li>
+  <li><strong>Instrument with sensors</strong> that already output standard protocols (OPC-UA, MQTT) to avoid bespoke integration work.</li>
+  <li><strong>Establish the data pipeline</strong> first: edge collection, time-series storage, and a clean labeling process. Models are the easy 20%.</li>
+  <li><strong>Deploy anomaly detection</strong> on the critical asset and run it shadow-mode against current maintenance practice for 60–90 days to build trust in the alerts.</li>
+  <li><strong>Add vision quality control</strong> at the station with the highest defect escape rate — where defective product currently reaches customers.</li>
+  <li><strong>Close the loop</strong>: wire alerts into the maintenance scheduling system and the line controller, so insights become actions without manual relay.</li>
+</ol>
+
+<h2>Common Failure Modes</h2>
+<ul>
+  <li><strong>Pilot purgatory</strong>: a successful proof-of-concept that never scales because it was built on a data pipeline that only works for one machine. Fix by building the pipeline for the fleet from day one.</li>
+  <li><strong>Alert fatigue</strong>: models tuned for sensitivity flood operators with false alarms until they ignore the system. Tune thresholds to operator capacity and escalate by confidence.</li>
+  <li><strong>Label scarcity</strong>: defects and failures are rare events. Use anomaly detection, synthetic data augmentation, and transfer learning from similar equipment.</li>
+  <li><strong>Ignoring the human workflow</strong>: an accurate model that produces alerts no one has time to act on delivers zero value. Design the response workflow before the model goes live.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>AI in manufacturing is no longer experimental — predictive maintenance and AI quality control are proven, ROI-positive applications with mature deployment patterns. The winning approach treats them as data and workflow problems first, modeling problems second: instrument the critical assets, build honest pipelines, start with anomaly detection where failure labels are scarce, and wire model output directly into maintenance and line-control workflows. Plants that close that loop convert sensor data into scheduled interventions and zero-defect shipments — the two outcomes that decide a factory's margins.</p>
