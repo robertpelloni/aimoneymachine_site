@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!--
+    AI Money Machine — site logo / icon.
+    Why SVG: crisp at every size (16px favicon through 512px schema logo),
+    no binary asset to manage, and the gold gradient is the site's brand
+    signature (matches the dark/gold "wealth" theme in functions.php).
+  -->
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="18%" stop-color="#FFE55C"/>
+      <stop offset="45%" stop-color="#FFD700"/>
+      <stop offset="75%" stop-color="#DAA520"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#1A1408"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dark rounded background -->
+  <rect x="16" y="16" width="480" height="480" rx="72" fill="url(#bg)" stroke="url(#gold)" stroke-width="6"/>
+
+  <!-- Gold hexagon accent (finance/machine motif) -->
+  <polygon points="256,72 400,152 400,360 256,440 112,360 112,152"
+           fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.45"/>
+
+  <!-- Wordmark -->
+  <g filter="url(#glow)">
+    <text x="256" y="228" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif"
+          font-size="132" font-weight="bold" fill="url(#gold)">AI</text>
+  </g>
+  <text x="256" y="316" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif"
+        font-size="52" font-weight="bold" fill="url(#gold)">MONEY</text>
+  <text x="256" y="376" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif"
+        font-size="52" font-weight="bold" fill="url(#gold)">MACHINE</text>
+
+  <!-- Gold rule between wordmark and accent -->
+  <line x1="160" y1="410" x2="352" y2="410" stroke="url(#gold)" stroke-width="2" opacity="0.6"/>
+</svg>
