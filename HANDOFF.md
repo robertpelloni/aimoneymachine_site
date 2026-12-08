@@ -1,5 +1,31 @@
 # HANDOFF
 
+## Session 2026-12-08 (b) - v2.0.50 (redirect loop resolution + duplicate consolidation + content triage)
+
+### What was done
+1. **P0 301 redirect loops fixed**: two competing redirect systems (aimm-seo-fixes.php + aimm-redirects.json vs. my aimm-301-redirects.php option map) disagreed on direction. Reproduced live loops (legal-research-2 <-> -3). Consolidated into ONE validated aimm-redirects.json: keeper = fattest published post per exact-title family. 14 retargeted, 33 bad entries removed (they redirected keepers away). Loop invariant: no map entry targets another map key; keepers never appear as sources.
+2. **91 duplicate-title families consolidated**: extend_redirect_map.php added 31 entries (map 110 -> 141), then draft_redirect_sources.php unpublished 139 duplicate sources non-destructively (drafts, recoverable). Sitemap now lists only canonical keepers (263 URLs). 262 published posts remain.
+3. **E2E route sweep** (curl-level; Edge CDP :9222 was NOT listening - user must start Edge with --remote-debugging-port=9222 for the console audit):
+   - /resources 403: physical root-owned dir (2 stub PDFs) shadowed the route. Archived to resources_stub_pdfs_archived/, map entry resources -> ai-money-machine-resources. Now 301->200.
+   - /go/ audit: all 16 registered affiliate slugs live; content scanner: 0 missing registrations across 1,232 links. (hostinger TODO was stale - nothing links to it.)
+4. **Thin content**: the "23 seed posts (960B)" note was stale. Real set: 3 posts (#37 ~154w, #155 ~363w, #190 ~370w). Wrote full articles (with /go/ links), pass 2 pushed all past 1,000 words. 0 published posts under 5KB.
+5. **False alarms corrected** (important for trust): the "protocol-relative footer link with empty anchor text" was a misread - it is <link rel=dns-prefetch href="//aimoneymachine.site"> in mu-plugins/custom-favicon.php:41 (link elements have no text). The "empty anchors on /blog" are legacy <a name="..."> bookmarks. Absolute internal URLs in content: already clean (0 trailing-slash hrefs, 0 http:// hrefs).
+6. **Git sanitization**: all 10 feature branches verified patch-level redundant vs main (git cherry: 0 unique commits). No upstream remote. No submodules. Nothing to merge; branches left intact.
+7. **Docs**: VERSION.md 2.0.50, CHANGELOG updated, TODO.md rewritten + lint-normalized.
+
+### Server state (end of session)
+- 13/13 services active, 0 errors in 2h logs. DB 57MB (wp_posts 47.6MB). Disk 88% (9.1G free).
+- Redirect map: 142 entries, 0 chains, 0 loops. All sampled URLs 301->keeper in 1 hop.
+- Reclaim candidates (NOT purged, per no-clean-binaries rule): /tmp/deploy-v3.tar.gz 74M, /tmp/legacyleads-backup 29M, /tmp/deploy-contentplanner.tar.gz 22M.
+
+### Gotchas (new this session)
+- Two redirect systems must NEVER coexist. aimm-redirects.json is the single source of truth; both enforcers read it.
+- wp_update_post() wipes Yoast _yoast_wpseo_metadesc - re-assert after content updates (hit again in expand_thin_posts.php).
+- PHP inline `php -r` over SSH mangles double quotes ("publish" parse errors) - always write a script file and pipe it.
+- grep filters containing `=>` hide the very map-dump lines you need to see.
+- Static analysis flags WordPress runtime functions as undefined - use function_exists-guarded stubs or WP wrapper functions (get_posts/wp_update_post) in fixes/ scripts.
+- Drafting map-source posts is safe: the path-based enforcer matches REQUEST_URI regardless of post status, so old URLs keep 301-ing.
+
 ## Session 2026-12-08 - v2.0.49 (SEO schema + link canonicalization)
 
 ### What was done
