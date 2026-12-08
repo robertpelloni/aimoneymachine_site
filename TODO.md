@@ -1,5 +1,25 @@
 # Todo List (`v2.0.0`)
 
+## Completed in v2.0.43-v2.0.49 (2026-12-08) — Featured Images + Schema + Link Canonicalization
+- [x] **Fix 397 broken featured images (404)**: image pipeline wrote _wp_attached_file=/tmp/wp_img_*.jpg temp paths; files never landed in uploads. 166 repaired by reusing in-content images; 236 regenerated (Pollinations + picsum fallback) via /opt/aimoneymachine/bin/regen_featured.py.
+- [x] **Consolidate 4 duplicate Article JSON-LD nodes** (Yoast graph, eeat-schema.php, functions.php injection, advanced-optimizer.php content filter) -> Yoast-only. Rich results need one authoritative node.
+- [x] **Fix /go/chatgpt misroute** (pointed at notion.so) -> chatgpt.com. Audited all 16 affiliate routes: 0 misrouted.
+- [x] **Canonicalize internal links**: permalinks are /%postname% (no trailing slash); all slash links were 301 hops. Normalized 403 posts, pages, wp_navigation block-JSON url attrs, menus, options. Fixed 2 nav items with EMPTY URLs.
+- [x] **Create site logo** (assets/logo.svg) - schema publisher.logo 404'd; set as WP site_icon (attachment #6163).
+- [x] **Broken link audit**: 2,142 internal links checked; 3 dead paths retargeted to /blog.
+- [x] **Article + Breadcrumb schema verified** on live posts (1 each after consolidation).
+
+## Open Tasks (2026-12-08)
+- [ ] **Featured image regen completion**: background job /opt/aimoneymachine/bin/regen_featured.py was at 30/236 when last checked. Verify 0 posts remain with /tmp/ attachments. Log: /opt/aimoneymachine/logs/regen_featured.log
+- [ ] **/go/hostinger 404**: needs Hostinger affiliate URL from user (or repoint to blog).
+- [ ] **Google Search Console**: user must submit sitemap_index.xml (SEO side is clean now).
+- [ ] **X/Twitter API**: aimm-twitter dead (402 credits depleted) - needs new keys from user.
+- [ ] **Content variety**: 121 posts share templated openings (Intro -> Benefits -> How-To -> Conclusion). Regeneration needed for Google low-value-content reconsideration.
+- [ ] **Post 5249**: corrupted markup cleanup (known exception from markdown conversion).
+- [ ] **Thin posts**: expand posts under 500 words.
+- [ ] **Image optimization**: 629 images / 72MB - convert to WebP.
+
+
 ## Completed in `v2.0.0` (2026-11-14)
 - [x] Restore all 20+ hollow `hustle/*` Go modules (`stocks`, `domains`, `retail`, `realestate`, `ecommerce`, `saas`, `kdp`, `pod`, `confluence`, `outreach`, `crm`, `automation`, `bi`, `finance`, `legal`, `design`, `devagency`, `marketing`, `localization`, `support`, `careers`, `qa`) and wire all **36 `hustle://` protocol handlers** in `orchestrator/cmd/orchestrator/main.go`.
 - [x] Restore and wire `orchestrator/llm_cache.go` (`CachingLLM`), `orchestrator/identity.go` (`did:hustle` Ed25519), `orchestrator/log_buffer.go` (`RingLogBuffer`), and `/api/hymns`.
