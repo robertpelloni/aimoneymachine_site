@@ -1,12 +1,14 @@
 # Todo List (`v2.0.50`)
 
 ## Completed in v2.0.50 (2026-12-08) — Redirect Loop Resolution + Duplicate Consolidation
+
 - [x] **P0 301 redirect loops fixed**: consolidated 2 competing redirect systems (aimm-seo-fixes.php JSON map + aimm-301-redirects.php option map) into one validated `aimm-redirects.json`. Keeper = fattest published post per title family. 14 retargeted, 33 bad entries removed, 141 entries final, 0 loops.
 - [x] **91 duplicate-title families consolidated** (some titles had 5 published copies): 31 redirect entries added; all variants 301 to the fattest member in 1 hop.
 - [x] **Loop invariant enforced**: no map entry targets another map key; keepers never appear as map sources.
 - [x] **Repo hygiene**: all 10 feature branches verified fully redundant (git cherry, 0 unique patches); task state + scripts tracked.
 
 ## Completed in v2.0.43-v2.0.49 (2026-12-08) — Featured Images + Schema + Link Canonicalization
+
 - [x] **Fix 397 broken featured images (404)**: image pipeline wrote _wp_attached_file=/tmp/wp_img_*.jpg temp paths; files never landed in uploads. 166 repaired by reusing in-content images; 236 regenerated (Pollinations + picsum fallback) via /opt/aimoneymachine/bin/regen_featured.py.
 - [x] **Consolidate 4 duplicate Article JSON-LD nodes** (Yoast graph, eeat-schema.php, functions.php injection, advanced-optimizer.php content filter) -> Yoast-only. Rich results need one authoritative node.
 - [x] **Fix /go/chatgpt misroute** (pointed at notion.so) -> chatgpt.com. Audited all 16 affiliate routes: 0 misrouted.
@@ -16,6 +18,7 @@
 - [x] **Article + Breadcrumb schema verified** on live posts (1 each after consolidation).
 
 ## Open Tasks (2026-12-08)
+
 - [ ] **Featured image regen completion**: background job /opt/aimoneymachine/bin/regen_featured.py was at 30/236 when last checked. Verify 0 posts remain with /tmp/ attachments. Log: /opt/aimoneymachine/logs/regen_featured.log
 - [ ] **/go/hostinger 404**: needs Hostinger affiliate URL from user (or repoint to blog).
 - [ ] **Google Search Console**: user must submit sitemap_index.xml (SEO side is clean now).
@@ -28,6 +31,7 @@
 - [ ] **Image optimization**: 629 images / 72MB - convert to WebP.
 
 ## Completed in `v2.0.0` (2026-11-14)
+
 - [x] Restore all 20+ hollow `hustle/*` Go modules (`stocks`, `domains`, `retail`, `realestate`, `ecommerce`, `saas`, `kdp`, `pod`, `confluence`, `outreach`, `crm`, `automation`, `bi`, `finance`, `legal`, `design`, `devagency`, `marketing`, `localization`, `support`, `careers`, `qa`) and wire all **36 `hustle://` protocol handlers** in `orchestrator/cmd/orchestrator/main.go`.
 - [x] Restore and wire `orchestrator/llm_cache.go` (`CachingLLM`), `orchestrator/identity.go` (`did:hustle` Ed25519), `orchestrator/log_buffer.go` (`RingLogBuffer`), and `/api/hymns`.
 - [x] Redesign `orchestrator/dashboard.html` into one Consolidated Single-Page Command Center ordered by highest ROI, folding `/bot` into an inline SVG Bot Inspector, adding `ⓘ` tooltips across every control, and surfacing all 36 modules + 10 companion service logs.
@@ -37,6 +41,7 @@
 - [x] Nondestructively organize 32 superseded experimental files/patches into `archive/` and `fixes/archive/`, and enforce `BelowNormal` priority in `scripts/build-all.ps1`, `scripts/build-tray.ps1`, `scripts/manage.ps1`, and `build.sh`.
 
 ## Completed in `v2.0.22`–`v2.0.42` (2026-12-08) — Google Content Quality Overhaul
+
 - [x] **Strip LLM chain-of-thought blocks** ("Thinking. 1. **Analyze the Request:**...") from 138+ posts — was leaking AI reasoning into published content.
 - [x] **Remove model continuation markers** ("[Continued with Model: ... | Provider: ...]") from 31 posts.
 - [x] **Fix CSS corruption** (`:root{--ast-global-color-0:...}`) in 10 posts.
@@ -51,6 +56,7 @@
 - [x] **Privacy Policy page**: Created with GDPR/CCPA content.
 
 ## Remaining Operator / Credential-Gated Tasks (`v2.1+`)
+
 - [ ] **X / Twitter Credits (`402 Payment Required`):** Top up X Developer Portal pay-per-use credits (or switch default social distribution solely to Bluesky/LinkedIn, where Bluesky is already posting live).
 - [ ] **Binance.US API Key / IP Whitelist (`-2015` / HTTP `401`):** Whitelist Hetzner IP `5.161.250.43` and enable Spot Read/Trade on `BINANCE_API_KEY` in `/opt/aimoneymachine/.env` (or switch Python trader to paper/Coinbase).
 - [ ] **Gumroad / Shopify Storefront Keys:** Set `GUMROAD_ACCESS_TOKEN` (and optional `SHOPIFY_ACCESS_TOKEN` + `SHOPIFY_SHOP_NAME`) in `/opt/aimoneymachine/.env` so generated digital products auto-publish live checkout links.
