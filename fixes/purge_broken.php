@@ -12,7 +12,8 @@ $_SERVER['SERVER_NAME'] = 'aimoneymachine.site';
 define('ABSPATH', '/var/www/aimoneymachine/');
 require_once ABSPATH . 'wp-load.php';
 
-/** @var wpdb $wpdb */
+// WordPress global wpdb defined by wp-load.php
+// phpcs:ignore WordPress.DB
 $wpdb = $GLOBALS['wpdb'];
 
 echo "=== PURGE THINKING FROM BROKEN POSTS ===\n\n";
