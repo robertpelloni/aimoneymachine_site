@@ -1,4 +1,10 @@
-# Todo List (`v2.0.0`)
+# Todo List (`v2.0.50`)
+
+## Completed in v2.0.50 (2026-12-08) — Redirect Loop Resolution + Duplicate Consolidation
+- [x] **P0 301 redirect loops fixed**: consolidated 2 competing redirect systems (aimm-seo-fixes.php JSON map + aimm-301-redirects.php option map) into one validated `aimm-redirects.json`. Keeper = fattest published post per title family. 14 retargeted, 33 bad entries removed, 141 entries final, 0 loops.
+- [x] **91 duplicate-title families consolidated** (some titles had 5 published copies): 31 redirect entries added; all variants 301 to the fattest member in 1 hop.
+- [x] **Loop invariant enforced**: no map entry targets another map key; keepers never appear as map sources.
+- [x] **Repo hygiene**: all 10 feature branches verified fully redundant (git cherry, 0 unique patches); task state + scripts tracked.
 
 ## Completed in v2.0.43-v2.0.49 (2026-12-08) — Featured Images + Schema + Link Canonicalization
 - [x] **Fix 397 broken featured images (404)**: image pipeline wrote _wp_attached_file=/tmp/wp_img_*.jpg temp paths; files never landed in uploads. 166 repaired by reusing in-content images; 236 regenerated (Pollinations + picsum fallback) via /opt/aimoneymachine/bin/regen_featured.py.
@@ -15,7 +21,9 @@
 - [ ] **Google Search Console**: user must submit sitemap_index.xml (SEO side is clean now).
 - [ ] **X/Twitter API**: aimm-twitter dead (402 credits depleted) - needs new keys from user.
 - [ ] **Content variety**: 121 posts share templated openings (Intro -> Benefits -> How-To -> Conclusion). Regeneration needed for Google low-value-content reconsideration.
-- [ ] **Post 5249**: corrupted markup cleanup (known exception from markdown conversion).
+- [ ] **Thin content: 23 seed posts (960B)**: unique titles but stub bodies — expand or consolidate for AdSense reconsideration.
+- [ ] **Protocol-relative footer link**: bare `href="//aimoneymachine.site"` with empty anchor text renders on pages — style/fix footer template.
+- [ ] **Edge CDP :9222 audit**: unavailable (no listener) — rerun E2E console audit when user starts Edge with `--remote-debugging-port=9222`.
 - [ ] **Thin posts**: expand posts under 500 words.
 - [ ] **Image optimization**: 629 images / 72MB - convert to WebP.
 

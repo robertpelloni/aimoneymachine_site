@@ -1,6 +1,28 @@
 # Changelog
 
 
+## [2.0.50] - 2026-12-08
+
+### Fixed
+- **P0 301 redirect loops resolved** — two competing redirect systems disagreed on direction:
+  - Pre-existing `aimm-seo-fixes.php` + `wp-content/aimm-redirects.json` (142 entries)
+  - New `aimm-301-redirects.php` path-based enforcer (option map)
+  - Reproduced live: `legal-research...-2` ⇄ `...-3` infinite cycle; `segmentation-3` 2-hop chain
+  - `consolidate_redirects.php` merged both maps into one validated `aimm-redirects.json`:
+    keeper = fattest PUBLISHED post per exact-title family; 14 retargeted, 33 entries removed
+    (they redirected keepers away to smaller duplicates — SEO poison), 0 loops
+  - `aimm-301-redirects.php` rewritten to read the JSON map (single source of truth), path-based
+    matching covers draft slugs that `is_singular()` never reaches
+  - Loop invariant enforced: no map entry targets another map key; keepers never appear as sources
+- **Duplicate-content consolidation** — `extend_redirect_map.php` swept all 91 published
+  duplicate-title families (up to 5 copies of one title), added 31 redirect entries
+  (map 110 → 141), keepers = fattest member. Verified 301 → keeper in 1 hop, 200.
+
+### Verified
+- Full map loop scan (141 entries): 0 loops; live curl with `--max-redirs 5`: all chains ≤ 1 hop
+- Homepage 200; both former loop suspects resolve correctly; new logo 200
+- All 10 feature branches patch-level redundant vs main (0 unique commits, `git cherry`); no upstream remote; no submodules
+
 ## [2.0.49] - 2026-12-08
 
 ### Added
