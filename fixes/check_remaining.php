@@ -4,21 +4,19 @@ define('ABSPATH', '/var/www/aimoneymachine/');
 require_once ABSPATH . 'wp-load.php';
 global $wpdb;
 
-// Sample posts to check what markdown remains
-$ids = [3772, 5249, 2265, 3750];
-foreach ($ids as $id) {
-    $post = $wpdb->get_row($wpdb->prepare("SELECT post_title, post_content FROM {$wpdb->posts} WHERE ID=%d", $id));
-    if (!$post) continue;
-    echo "=== [{$id}] {$post->post_title} ===\n";
-    $lines = explode("\n", $post->post_content);
-    $count = 0;
-    foreach ($lines as $i => $line) {
-        if (preg_match('/(?:^|\s)(?:\*\*[^*]+\*\*|\*[^*]+\*|#{1,6}\s|__[^_]+__|```|^> )/', $line)) {
-            $display = substr(trim($line), 0, 120);
-            echo "  L" . ($i+1) . ": " . $display . "\n";
-            $count++;
-            if ($count >= 8) { echo "  ...\n"; break; }
-        }
-    }
-    echo "\n";
+echo "=== REMAINING THINKING BLOCKS ===\n\n";
+
+$posts = $wpdb->get_results(
+    "SELECT ID, post_title, LEFT(post_content, 500) as head 
+     FROM wp_posts 
+     WHERE post_status = 'publish' AND post_type = 'post' 
+     AND post_content LIKE '%Thinking%' 
+     LIMIT 5"
+);
+
+echo "Total remaining: " . count($posts) . "\n\n";
+
+foreach ($posts as $p) {
+    echo "[" . $p->ID . "] " . substr($p->post_title, 0, 60) . "\n";
+    echo $p->head . "\n---\n\n";
 }
