@@ -1,5 +1,26 @@
 # HANDOFF
 
+## Session 2026-12-08 (d) - v2.0.52 (image optimization + featured-image closure)
+
+### What was done
+
+1. **Lossless image optimization** (`fixes/optimize_images.sh`): installed jpegoptim + optipng on the host; swept 3,679 JPEGs in wp-content/uploads losslessly (jpegoptim --strip-all --all-progressive — metadata stripped, pixels unchanged) — 120.2 MB -> 115.9 MB. Throttled nice 15 / ionice idle per directive. Zero PNGs in uploads (the optipng synopsis echo is xargs-no-input, NOT a defect). Post-sweep integrity: homepage 200, sampled images 200. A lossy WebP pass is intentionally deferred (needs content-reference rewrites).
+2. **Featured-image closure verified end-to-end**: regen job DONE (235 repaired, 0 failed); deep verification (`fixes/verify_images_deep.php`) shows 0 active thumbnails -> /tmp/ and 262/262 resolving to uploads; 397 orphaned /tmp/ attachment rows drafted (recoverable, `cleanup_orphan_tmp_attachments.php`); post 6160 stale thumbnailUrl confirmed cleared (page 200).
+3. **Disk audit**: uploads 115.9 MB, /var/log 239 M, /var/backups 292 M. BIGGEST OBJECT ON BOX: 2.2 GB git pack at /var/www/fwber/repo/.git/objects/pack/ — cross-project (fwber), left untouched; repack possible but needs owner sign-off since it is another project's repo.
+4. **Docs**: VERSION.md 2.0.52, CHANGELOG, TODO synced.
+
+### State deltas since session (c)
+
+- Disk 89% (8.5 G free, was 8.7 G) — reclaim from image sweep absorbed by ongoing growth; watch.
+- CDP :9222 still not listening (user must start Edge with --remote-debugging-port=9222 for E2E).
+- ROADMAP.md merge-conflict markers: GONE (checked; earlier Phase 5 conflict was already resolved).
+
+### Next steps
+
+1. User decisions: fwber git pack repack (2.2 G), /go/hostinger URL, GSC sitemap submit, X/Twitter keys, hypernexus.site :8090 route.
+2. Optional: lossy WebP conversion pass (needs srcset/content-reference rewrite plan first).
+3. Continue content-variety work for Google reconsideration.
+
 ## Session 2026-12-08 (c) - v2.0.51 (P0 reasoning-dump excision + de-templating + ops sweep)
 
 ### What was done

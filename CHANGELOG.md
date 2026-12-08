@@ -1,6 +1,26 @@
 # Changelog
 
 
+## [2.0.52] - 2026-12-08
+
+### Changed
+- **Lossless image optimization sweep** (`fixes/optimize_images.sh`): 3,679 JPEGs in
+  `wp-content/uploads` re-encoded losslessly with `jpegoptim --strip-all --all-progressive`
+  (metadata stripped; pixel output unchanged) — 120.2 MB -> 115.9 MB (4.3 MB reclaimed).
+  Sweep runs nice 15 + ionice idle so the 2-core box stays responsive. Zero PNGs exist in
+  uploads (xargs-no-input explains the optipng synopsis echo — no defect). Verified after:
+  homepage 200, sampled uploads 200 at healthy sizes.
+- Post 6160 stale `thumbnailUrl` confirmed cleared (`regen_feat_6160.jpg`, page 200) —
+  featured-image regeneration (235 repaired, 0 failed) is fully closed out.
+
+### Ops
+- Disk audit: uploads 115.9 MB, /opt/aimoneymachine 1.2 G, /var/backups 292 M,
+  /var/log 239 M (journal 87 M). Largest single object on the box: a 2.2 GB git pack in
+  `/var/www/fwber/repo/.git` — cross-project candidate, left untouched (other project's
+  repo internals; needs owner decision).
+- Image tooling added to the host: `jpegoptim`, `optipng` (lossless-only policy; a lossy
+  WebP pass is scoped separately since it requires content-reference rewrites).
+
 ## [2.0.51] - 2026-12-08
 
 ### Fixed

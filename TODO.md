@@ -1,4 +1,9 @@
-# Todo List (`v2.0.51`)
+# Todo List (`v2.0.52`)
+
+## Completed in v2.0.52 (2026-12-08) — Image Optimization + Featured-Image Closure
+
+- [x] **Lossless image optimization sweep**: 3,679 JPEGs re-encoded losslessly (jpegoptim --strip-all --all-progressive) — 120.2 MB -> 115.9 MB. Throttled nice 15 + ionice idle. Verified: homepage + sampled uploads 200 post-sweep.
+- [x] **Featured-image defect fully closed**: regen job 235 repaired / 0 failed; deep verify shows 0 active thumbnails pointing at /tmp/ (all 262 published posts resolve to uploads); 397 orphaned /tmp/ attachment rows drafted (recoverable); post 6160 stale thumbnailUrl confirmed cleared.
 
 ## Completed in v2.0.51 (2026-12-08) — P0 Reasoning-Dump Excision + De-Templating + Ops Sweep
 
@@ -36,6 +41,9 @@
 - [ ] **X/Twitter API**: aimm-twitter dead (402 credits depleted) - needs new keys from user.
 - [ ] **Edge CDP :9222 audit**: unavailable (no listener) — rerun E2E console audit when user starts Edge with `--remote-debugging-port=9222`.
 - [ ] **hypernexus.site :8090 dead proxy**: tenant wildcard vhost proxies to port 8090 where nothing listens — decide: stand up the tenant service or retire the route (out of aimoneymachine scope).
+- [ ] **Lossy WebP conversion (roadmap)**: 3,679 images / 115.9 MB could shrink further with WebP variants, but requires rewriting content references + srcset handling — scoped as its own change.
+- [ ] **Cross-project disk candidate**: 2.2 GB git pack in `/var/www/fwber/repo/.git` — `git gc`/repack possible but that is another project's repo internals; needs owner decision.
+- [ ] **Disk watch**: 89% (8.5 G free) on 75 G volume — monitor; next levers are WebP pass and the fwber pack.
 - [ ] **Image optimization**: 629 images / 72MB - convert to WebP.
 
 ## Completed in `v2.0.0` (2026-11-14)
