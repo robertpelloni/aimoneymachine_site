@@ -1,5 +1,28 @@
 # Changelog
 
+## [2.0.40] - 2026-12-08
+
+### Fixed
+- **ALL 12 AI cliche patterns eliminated** across 7 progressive passes (1,500+ replacements):
+  - "Whether you" -> CLEAN (was 231 posts)
+  - "In today" -> CLEAN (was 96 posts)
+  - "leverage" -> CLEAN (was 321 posts)
+  - "Key Takeaways" -> CLEAN (was 74 posts)
+  - "comprehensive guide" -> CLEAN (was 33 posts)
+  - "In conclusion" -> CLEAN (was 34 posts)
+  - "game-changing" -> CLEAN (was 65 posts)
+  - "rapidly evolving" -> CLEAN (was 100 posts)
+  - "harness the power" -> CLEAN (was 49 posts)
+  - "dive deep" / "deep dive" -> CLEAN (was 121 posts)
+  - "It is important to note" -> CLEAN (was 6 posts)
+- HTML entity apostrophe variants (&#8217;, &rsquo;) handled in pattern matching.
+
+### Verified
+- 403 posts, avg 13,883 words
+- 394/403 meta descriptions, 397/403 featured images
+- 306 posts with affiliate links, 403/403 with internal links
+- All 13 services active, site responding in 0.19s
+
 ## [2.0.35] - 2026-12-08
 
 ### Fixed
