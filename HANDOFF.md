@@ -1,5 +1,19 @@
 # HANDOFF
 
+## Session 2026-12-08 (e) - v2.0.53 (WebP content negotiation)
+
+### What was done
+
+1. **WebP siblings**: `fixes/gen_webp_siblings.sh` — 3,679 `.webp` files at cwebp q82 (nice 15 / ionice idle), originals untouched. 115.9 MB -> 83.4 MB for webp-capable clients.
+2. **nginx negotiation** (`fixes/wire_webp_nginx.sh` + `fixes/fix_webp_named_capture.sh`): `map $http_accept $webp_ext` in conf.d/webp-map.conf + uploads location `try_files /wp-content/uploads/$imgstem$webp_ext $uri` with `Vary: Accept`. Config backed up to `sites-available/aimoneymachine.bak-webp-20261208-221324` before edits.
+3. **GOTCHA (important for successors)**: first wiring silently fell through to originals. Cause: the regex-keyed `map` runs its OWN regex evaluation when `$webp_ext` expands inside `try_files`, which CLOBBERS the positional capture `$1`. Named capture `(?<imgstem>...)` survives. Debug headers (`X-Dbg-Webp`, `X-Dbg-Stem` — injected temporarily, then removed) proved stem/suffix resolution. If you debug nginx capture weirdness: inject `add_header X-Dbg-...` headers, don't guess.
+4. **GOTCHA #2 — the CDN layer looks like an nginx failure**: public `curl` showed `content-type: image/jpeg` even after the fix — but `cf-cache-status: HIT` revealed Cloudflare serving a stale pre-fix copy (`server: cloudflare`, `age: 607`). ALWAYS test origin-direct (`curl -k -H "Host: aimoneymachine.site" https://127.0.0.1<path>`) before concluding the origin config is broken. Origin-direct: webp 34,960B vs jpeg 59,454B same URL, correct Vary.
+5. **No CF API creds anywhere on the box** (.env, wp-config, WP options all clean) — edge purge and "Vary for Images" are USER actions (TODO).
+
+### Rollback (non-destructive)
+
+`cp sites-available/aimoneymachine.bak-webp-* sites-enabled/aimoneymachine && rm conf.d/webp-map.conf && systemctl reload nginx` + optionally delete `.webp` siblings.
+
 ## Session 2026-12-08 (d) - v2.0.52 (image optimization + featured-image closure)
 
 ### What was done

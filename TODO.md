@@ -1,4 +1,11 @@
-# Todo List (`v2.0.52`)
+# Todo List (`v2.0.53`)
+
+## Completed in v2.0.53 (2026-12-08) — WebP Content Negotiation
+
+- [x] **WebP sibling generation**: 3,679 `.webp` siblings (cwebp q82) — 115.9 MB originals vs 83.4 MB WebP. Originals untouched as fallback.
+- [x] **nginx negotiation wired**: `map $http_accept $webp_ext` + uploads location serving siblings to capable clients, `Vary: Accept`, config backed up pre-edit. Rollback documented (restore backup + rm conf + delete siblings).
+- [x] **Root-caused the first-pass silent failure**: regex-keyed map evaluation clobbers positional `$1` inside `try_files`; fixed with named capture `(?<imgstem>...)`, verified via temporary debug headers (removed after).
+- [x] **Isolated the CDN layer**: public requests show `cf-cache-status: HIT` — Cloudflare serves stale pre-fix JPEGs; origin-direct proved negotiation works (webp 34,960B vs jpeg 59,454B same URL).
 
 ## Completed in v2.0.52 (2026-12-08) — Image Optimization + Featured-Image Closure
 
@@ -41,6 +48,8 @@
 - [ ] **X/Twitter API**: aimm-twitter dead (402 credits depleted) - needs new keys from user.
 - [ ] **Edge CDP :9222 audit**: unavailable (no listener) — rerun E2E console audit when user starts Edge with `--remote-debugging-port=9222`.
 - [ ] **hypernexus.site :8090 dead proxy**: tenant wildcard vhost proxies to port 8090 where nothing listens — decide: stand up the tenant service or retire the route (out of aimoneymachine scope).
+- [ ] **Cloudflare "Vary for Images"**: edge caches one variant per URL unless Cache Rules -> Cache Key -> Vary on Accept is enabled (USER action, no CF creds on box). Until then edge may serve stale JPEG (safe) or WebP to legacy clients (~3% traffic).
+- [ ] **Cloudflare edge purge** (USER action): purge `/wp-content/uploads/*` after enabling Vary, so WebP delivery activates immediately.
 - [ ] **Lossy WebP conversion (roadmap)**: 3,679 images / 115.9 MB could shrink further with WebP variants, but requires rewriting content references + srcset handling — scoped as its own change.
 - [ ] **Cross-project disk candidate**: 2.2 GB git pack in `/var/www/fwber/repo/.git` — `git gc`/repack possible but that is another project's repo internals; needs owner decision.
 - [ ] **Disk watch**: 89% (8.5 G free) on 75 G volume — monitor; next levers are WebP pass and the fwber pack.

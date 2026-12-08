@@ -1,6 +1,32 @@
 # Changelog
 
 
+## [2.0.53] - 2026-12-08
+
+### Added
+- **WebP content negotiation** (3,679 siblings generated, 0 failed): originals untouched as
+  fallback; nginx serves `<name>.webp` to clients advertising `Accept: image/webp`.
+  115.9 MB originals -> 83.4 MB WebP (28% smaller) at q82.
+  - `fixes/gen_webp_siblings.sh` (cwebp -q 82, nice 15 / ionice idle),
+    `fixes/wire_webp_nginx.sh` (map + uploads location, config backed up pre-edit),
+    `fixes/fix_webp_named_capture.sh`.
+  - **Root-caused first-pass failure**: the regex-keyed `map $http_accept $webp_ext` runs its
+    own regex evaluation when `$webp_ext` expands inside `try_files`, clobbering the positional
+    capture `$1` — the sibling lookup silently fell through to the original. Named capture
+    `(?<imgstem>...)` is immune; debug headers (`X-Dbg-Webp/Stem`, since removed) confirmed
+    stem + suffix resolution.
+  - **Second finding: the CDN layer, not nginx** — public responses showed `cf-cache-status: HIT`
+    (Cloudflare serving pre-fix JPEGs). Origin-direct (`127.0.0.1` + Host) proved the config:
+    webp 34,960B vs jpeg 59,454B on the same URL, `Vary: Accept` set.
+  - Rollback path (non-destructive): restore `sites-available/aimoneymachine.bak-webp-*`,
+    remove `conf.d/webp-map.conf`, delete `.webp` siblings, reload.
+
+### Known limitation
+- **Cloudflare caches one variant per URL** unless "Vary for Images" (Cache Rules -> Cache Key
+  -> Vary on Accept) is enabled in the CF dashboard. No CF API credentials exist on the box,
+  so edge purge is a user action. Until then the edge may serve the stale JPEG (safe) or a
+  cached WebP to legacy clients (~3% of traffic; worst case broken image on old browsers).
+
 ## [2.0.52] - 2026-12-08
 
 ### Changed
