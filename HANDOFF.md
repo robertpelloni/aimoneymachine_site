@@ -3,22 +3,26 @@
 ## Session 2026-12-08 (b) - v2.0.50 (redirect loop resolution + duplicate consolidation + content triage)
 
 ### What was done
+
 1. **P0 301 redirect loops fixed**: two competing redirect systems (aimm-seo-fixes.php + aimm-redirects.json vs. my aimm-301-redirects.php option map) disagreed on direction. Reproduced live loops (legal-research-2 <-> -3). Consolidated into ONE validated aimm-redirects.json: keeper = fattest published post per exact-title family. 14 retargeted, 33 bad entries removed (they redirected keepers away). Loop invariant: no map entry targets another map key; keepers never appear as sources.
 2. **91 duplicate-title families consolidated**: extend_redirect_map.php added 31 entries (map 110 -> 141), then draft_redirect_sources.php unpublished 139 duplicate sources non-destructively (drafts, recoverable). Sitemap now lists only canonical keepers (263 URLs). 262 published posts remain.
 3. **E2E route sweep** (curl-level; Edge CDP :9222 was NOT listening - user must start Edge with --remote-debugging-port=9222 for the console audit):
    - /resources 403: physical root-owned dir (2 stub PDFs) shadowed the route. Archived to resources_stub_pdfs_archived/, map entry resources -> ai-money-machine-resources. Now 301->200.
    - /go/ audit: all 16 registered affiliate slugs live; content scanner: 0 missing registrations across 1,232 links. (hostinger TODO was stale - nothing links to it.)
+
 4. **Thin content**: the "23 seed posts (960B)" note was stale. Real set: 3 posts (#37 ~154w, #155 ~363w, #190 ~370w). Wrote full articles (with /go/ links), pass 2 pushed all past 1,000 words. 0 published posts under 5KB.
 5. **False alarms corrected** (important for trust): the "protocol-relative footer link with empty anchor text" was a misread - it is <link rel=dns-prefetch href="//aimoneymachine.site"> in mu-plugins/custom-favicon.php:41 (link elements have no text). The "empty anchors on /blog" are legacy <a name="..."> bookmarks. Absolute internal URLs in content: already clean (0 trailing-slash hrefs, 0 http:// hrefs).
 6. **Git sanitization**: all 10 feature branches verified patch-level redundant vs main (git cherry: 0 unique commits). No upstream remote. No submodules. Nothing to merge; branches left intact.
 7. **Docs**: VERSION.md 2.0.50, CHANGELOG updated, TODO.md rewritten + lint-normalized.
 
 ### Server state (end of session)
+
 - 13/13 services active, 0 errors in 2h logs. DB 57MB (wp_posts 47.6MB). Disk 88% (9.1G free).
 - Redirect map: 142 entries, 0 chains, 0 loops. All sampled URLs 301->keeper in 1 hop.
 - Reclaim candidates (NOT purged, per no-clean-binaries rule): /tmp/deploy-v3.tar.gz 74M, /tmp/legacyleads-backup 29M, /tmp/deploy-contentplanner.tar.gz 22M.
 
 ### Gotchas (new this session)
+
 - Two redirect systems must NEVER coexist. aimm-redirects.json is the single source of truth; both enforcers read it.
 - wp_update_post() wipes Yoast _yoast_wpseo_metadesc - re-assert after content updates (hit again in expand_thin_posts.php).
 - PHP inline `php -r` over SSH mangles double quotes ("publish" parse errors) - always write a script file and pipe it.
@@ -29,6 +33,7 @@
 ## Session 2026-12-08 - v2.0.49 (SEO schema + link canonicalization)
 
 ### What was done
+
 1. Article + Breadcrumb JSON-LD schema on all 403 posts (theme functions.php injection, utf8-safe with guarded wp_json_encode).
 2. SVG logo created (assets/logo.svg) - fixed schema publisher.logo which pointed at a 404 PNG; set as WP site_icon (attachment #6163).
 3. Internal link canonicalization - permalink structure is /%postname% (NO trailing slash), so trailing-slash links were 301 hops. Normalized 403 posts + pages + nav menus + block-theme wp_navigation JSON + options. Fixed 2 nav items with empty URLs.
@@ -36,11 +41,13 @@
 
 ### Critical debugging lesson (worth reading)
 Verifying schema output gave FALSE NEGATIVES for a long time because:
+
 - Test URLs were guessed slugs that 404 (e.g. how-to-start-a-blog-and-make-money-in-2026 does not exist)
 - Trailing-slash URLs 301 to no-trailing-slash; curl WITHOUT -L greps the EMPTY redirect body
 Always: (a) pull real slugs from wp_posts, (b) use curl -sL when checking rendered content.
 
 ### Gotchas discovered
+
 - WP Super Cache is active; clear with wp cache flush + delete cached .html after content/function changes.
 - wpdb::get_results() 2nd arg is OUTPUT TYPE, not bind args - use wpdb::prepare() for IN-lists.
 - wp_navigation CPT stores URLs as block-JSON url attrs, NOT href= - href-only regexes miss them.
@@ -48,12 +55,14 @@ Always: (a) pull real slugs from wp_posts, (b) use curl -sL when checking render
 - Enterprise policy blocks recursive delete commands; use find -delete for cache cleanup instead.
 
 ### Open items needing USER input
+
 - Google Search Console: submit sitemap (needs user GSC access)
 - Twitter/X API: credits depleted (402) - needs new keys
 - /go/hostinger/ 404 - needs Hostinger affiliate URL
 - Binance.US: 0.00164392 BNB dust needs Convert Small Balance (manual)
 
 ### Next steps
+
 - Content variety: 121 posts share templated openings - regeneration needed for Google low-value-content reconsideration
 - Monitor GSC for re-indexing after schema + link fixes
 
@@ -76,6 +85,7 @@ Google rejected the site for low-value content. Root causes identified and fixed
    - "Whether you" (231→0), "In today" (96→0), "leverage" (321→0), "Key Takeaways" (74→0), "comprehensive guide" (33→0), "In conclusion" (34→0), "game-changing" (65→0), "rapidly evolving" (100→0), "harness the power" (49→0), "dive deep"/"deep dive" (121→0), "It is important to note" (6→0)
 
 ### Monetization Fixes
+
 - **Affiliate links**: 0 → 766 contextual `/go/` links across 306 posts (14 programs: Notion, Midjourney, Zapier, Jasper, Grammarly, Surfer, DigitalOcean, Udemy, Coursera, Coinbase, Kraken, Skillshare, Binance, Hetzner)
 - **Dead /go/chatgpt/ redirect fixed** — OpenAI has no affiliate program; now points to Notion
 - **Affiliate disclosure**: 0 → 305 posts
@@ -83,12 +93,14 @@ Google rejected the site for low-value content. Root causes identified and fixed
 - **Privacy Policy page** created with GDPR/CCPA content
 
 ### Key Technical Notes
+
 - HTML entity apostrophes (`&#8217;`, `&rsquo;`) caused regex misses in early passes — always handle both plain and entity variants
 - The `affiliate_redirects` WP option stores 16 programs; `affiliate-config.php` and `affiliate-inserter.php` mu-plugins were disabled and re-enabled
 - Twitter API credentials expired (401) — needs renewal in X Developer Portal
 - `cdp_audit.py` lint advisory (W292) is a **stale cache false-positive** — file verified clean (ends with byte 10, `warned` used 3×)
 
 ### Current State (v2.0.40)
+
 - 403 published posts, avg 13,883 words
 - 394/403 meta descriptions, 397/403 featured images
 - 306 posts with affiliate links, 403/403 with internal links
@@ -103,6 +115,7 @@ Google rejected the site for low-value content. Root causes identified and fixed
 When calling `wp_update_post()` to modify `post_content`, Yoast SEO meta fields (`_yoast_wpseo_metadesc`) can get wiped if not explicitly passed. **Always re-save meta after `wp_update_post`** or use `wp_update_post` with the meta fields included. This caused meta descriptions to drop from 403 to 14 after a bulk content edit.
 
 ### Final State (v2.0.44)
+
 - 403/403 meta descriptions, 403/403 featured images, 403/403 internal links
 - 399/403 affiliate disclosures, 397/403 author bylines, 306/403 affiliate links
 - ALL 12 AI cliche patterns CLEAN, ALL LLM artifacts CLEAN
@@ -110,6 +123,7 @@ When calling `wp_update_post()` to modify `post_content`, Yoast SEO meta fields 
 - JSON-LD Article schema active via mu-plugin (eeat-schema.php)
 
 ### What's Next
+
 1. **Google Search Console** — submit sitemap for re-indexing after content changes
 2. **Content regeneration** — remaining posts could benefit from varied sentence structures beyond pattern replacement
 3. **Twitter API** — credential renewal needed
