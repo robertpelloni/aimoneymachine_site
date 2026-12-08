@@ -73,10 +73,11 @@ def get_post(pid):
 def download_image(prompt, filename):
     """Fetch a hero image into IMAGE_DIR. Returns local path or None.
 
-    Pollinations intermittently returns 503/402 under load (transient, not a
-    hard paywall — a plain retry succeeded), so back off generously between
-    attempts and fall back to picsum.photos (needs -L: it 302s to the image)
-    before giving up.
+    Pollinations is heavily throttled (402/503 storms with multi-minute
+    backoffs stalled the first batch run), so make ONE quick attempt there
+    for AI-generated flair, then fall back immediately to picsum.photos
+    (real photography, 302-redirects so -L is required). Deterministic
+    picsum seeds keep each post's image stable across runs.
     """
     encoded = urllib.parse.quote(prompt)
     # time.time() always returns a float; guard the cast anyway so a bad value
@@ -85,44 +86,36 @@ def download_image(prompt, filename):
         seed = int(time.time()) % 100000
     except (TypeError, ValueError):
         seed = 0
-    url = '%s/%s?width=1200&height=675&nologo=true&seed=%d' % (
+    url = '{}/{}?width=1200&height=675&nologo=true&seed={}'.format(
         POLLINATIONS, encoded, seed)
     fp = os.path.join(IMAGE_DIR, filename)
-    for attempt in range(4):
-        try:
-            r = subprocess.run(
-                ['curl', '-s', '-o', fp, '-w', '%{http_code}', url, '--max-time', '90'],
-                capture_output=True, text=True, timeout=100)
-            code = r.stdout.strip()
-            if code == '200' and os.path.exists(fp) and os.path.getsize(fp) > 1000:
-                return fp
-            if code in ('429', '503', '402'):
-                wait = 30 * (attempt + 1)
-                log('    HTTP %s (transient), waiting %ds' % (code, wait))
-                time.sleep(wait)
-            else:
-                log('    HTTP %s, retry in 15s (attempt %d)' % (code, attempt + 1))
-                time.sleep(15)
-        except Exception as e:
-            log('    download error: %s' % e)
-            time.sleep(15)
 
-    # Fallback: picsum.photos serves real photography and 302-redirects to
-    # the image, so -L is required. Deterministic per post via its seed URL.
+    # Single fast Pollinations attempt (30s cap). Worth one shot; if the API
+    # is throttling we don't burn minutes retrying — picsum covers us.
     try:
-        # filename looks like regen_feat_<pid>.jpg; use its bare name as the
-        # picsum seed so each post keeps a stable fallback image.
+        r = subprocess.run(
+            ['curl', '-s', '-o', fp, '-w', '%{http_code}', url, '--max-time', '30'],
+            capture_output=True, text=True, timeout=40)
+        code = r.stdout.strip()
+        if code == '200' and os.path.exists(fp) and os.path.getsize(fp) > 1000:
+            return fp
+        log('    pollinations HTTP {} -> falling back to picsum'.format(code))
+    except Exception as e:
+        log('    pollinations error: {} -> falling back to picsum'.format(e))
+
+    # picsum.photos: reliable, fast, deterministic per post.
+    try:
         seed_name = os.path.splitext(os.path.basename(filename))[0]
         fb = 'https://picsum.photos/seed/{}/1200/675'.format(seed_name)
         r = subprocess.run(
-            ['curl', '-sL', '-o', fp, '-w', '%{http_code}', fb, '--max-time', '60'],
-            capture_output=True, text=True, timeout=70)
+            ['curl', '-sL', '-o', fp, '-w', '%{http_code}', fb, '--max-time', '45'],
+            capture_output=True, text=True, timeout=55)
         if r.stdout.strip() == '200' and os.path.exists(fp) and os.path.getsize(fp) > 1000:
-            log('    used picsum fallback')
+            log('    used picsum image')
             return fp
-        log('    picsum fallback failed (HTTP {})'.format(r.stdout.strip()))
+        log('    picsum failed (HTTP {})'.format(r.stdout.strip()))
     except Exception as e:
-        log('    picsum fallback error: {}'.format(e))
+        log('    picsum error: {}'.format(e))
     return None
 
 
@@ -160,6 +153,16 @@ def main():
                   'no text, no words, no letters.' % title)
 
         log('[%d/%d] #%s %s' % (i + 1, len(ids), pid, title[:55]))
+
+        # Skip posts already given a working featured image (e.g. by an
+        # earlier partial run or the in-content repair pass).
+        rc0, cur = wp(['post', 'meta', 'get', str(pid), '_thumbnail_id'])
+        if rc0 == 0 and cur.strip().isdigit():
+            rc_check, af = wp(['post', 'meta', 'get', cur.strip(), '_wp_attached_file'])
+            if rc_check == 0 and af.strip() and not af.strip().startswith('/tmp/'):
+                log('    already has valid featured image, skipping')
+                continue
+
         fn = 'regen_feat_%s.jpg' % pid
         fp = download_image(prompt, fn)
         if not fp:
@@ -196,7 +199,7 @@ def main():
             pass
 
         # Be gentle on the free image API and the box.
-        time.sleep(6)
+        time.sleep(3)
 
     log('DONE: %d repaired, %d failed' % (ok, fail))
 
