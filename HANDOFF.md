@@ -1,5 +1,19 @@
 # HANDOFF
 
+## Session 2026-12-08 (f) - v2.0.54 (full-site validation + residual dedupe)
+
+### What was done
+
+1. **Non-sampled validation of all 262 published posts** (`fixes/final_validation.php`) across 6 defect classes — final: ALL CLEAN. This is the evidence gate for the content-repair campaign.
+2. **False-positive discipline (important lesson)**: the validator's first run flagged 4+2+1 items that inspection (`fixes/inspect_residuals.php`) proved were NOT defects — bare "Self-Correction" is topic prose in AI-agent articles (real dumps say "Self-Correction on context"); `<p>—</p>` is an editorial divider; `<p># ` in #1320 is Python code comments (numpy context). ALWAYS inspect contexts before cutting; then tighten the validator instead of cutting healthy content.
+3. **Dup-h2 dedupe** (66 flagged posts -> 0): `dedupe_h2_sections.php` (pass 1) cut 66 near-identical sections with a 70% similar_text threshold, keeping longest per family — 27 families at 90-100% sim (generation artifacts), 31 at 70-90% (near-dupes), while 73 families with genuinely distinct bodies (5-60% sim, e.g. two different code examples under "Usage Example") were KEPT. `dedupe_pass2.php` (pass 2) switched to pairwise clustering and cut 1 residual 71% twin in #5247 x3-family. 146 distinct sections preserved. Render checks 200.
+4. **Validator gotchas recorded**: (a) literal quote chars inside PHP single-quoted regex strings break parsing — use PCRE \x27/\x22 escapes (lint caught it); (b) `PREG_OFFSET_CAPTURE` body indexing is `$m[2][$i][0]`, NOT `$m[2][0][$i]` (the latter silently yields garbage/0-char bodies); (c) entity-encoded dashes (—) must be `html_entity_decode`d before raw-dash regex matching; (d) Yoast metadesc re-assert after every wp_update_post (recurring gotcha).
+
+### State deltas
+
+- Content repair campaign is now VERIFIED COMPLETE end-to-end (dumps, duplicates, residue, images, links, schema all clean per class).
+- Remaining polish (non-blocking): 146 same-title distinct sections could get varied titles editorially; WebP CDN layer still awaiting user's CF actions.
+
 ## Session 2026-12-08 (e) - v2.0.53 (WebP content negotiation)
 
 ### What was done

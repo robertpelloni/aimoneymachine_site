@@ -1,4 +1,10 @@
-# Todo List (`v2.0.53`)
+# Todo List (`v2.0.54`)
+
+## Completed in v2.0.54 (2026-12-08) — Full-Site Validation + Residual Repair
+
+- [x] **Full-site validation (262 posts, 6 defect classes, non-sampled)**: final state ALL CLEAN — reasoning dumps, glyph paragraphs, markdown residue, duplicated h2, in-content img 404s, leaked build filenames all 0.
+- [x] **False-positive triage (evidence-based)**: 4 "Self-Correction" hits = AI-agent topic prose; 2 glyph hits = `<p>—</p>` dividers; `#1320` `<p>#` = Python code comments — none were defects; validator refined to encode the real distinctions.
+- [x] **Dup-h2 dedupe (66 posts flagged)**: pass 1 similarity-based cut 66 near-identical sections (27 at 90-100%, 31 at 70-90%) across 25 posts, kept 73 distinct same-title sections (5-60% sim); pass 2 pairwise clustering cut 1 residual 71% twin (#5247). 146 distinct sections preserved; render-checked 200s.
 
 ## Completed in v2.0.53 (2026-12-08) — WebP Content Negotiation
 
@@ -50,6 +56,7 @@
 - [ ] **hypernexus.site :8090 dead proxy**: tenant wildcard vhost proxies to port 8090 where nothing listens — decide: stand up the tenant service or retire the route (out of aimoneymachine scope).
 - [ ] **Cloudflare "Vary for Images"**: edge caches one variant per URL unless Cache Rules -> Cache Key -> Vary on Accept is enabled (USER action, no CF creds on box). Until then edge may serve stale JPEG (safe) or WebP to legacy clients (~3% traffic).
 - [ ] **Cloudflare edge purge** (USER action): purge `/wp-content/uploads/*` after enabling Vary, so WebP delivery activates immediately.
+- [ ] **Same-title distinct sections (146 across 73 families)**: legitimate (recaps/second examples) but slightly repetitive UX — optional editorial pass could vary the second title per family for polish.
 - [ ] **Lossy WebP conversion (roadmap)**: 3,679 images / 115.9 MB could shrink further with WebP variants, but requires rewriting content references + srcset handling — scoped as its own change.
 - [ ] **Cross-project disk candidate**: 2.2 GB git pack in `/var/www/fwber/repo/.git` — `git gc`/repack possible but that is another project's repo internals; needs owner decision.
 - [ ] **Disk watch**: 89% (8.5 G free) on 75 G volume — monitor; next levers are WebP pass and the fwber pack.

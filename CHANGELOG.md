@@ -1,6 +1,33 @@
 # Changelog
 
 
+## [2.0.54] - 2026-12-08
+
+### Fixed
+- **Full-site validation sweep + residual repair** (`fixes/final_validation.php`,
+  `fixes/dedupe_h2_sections.php`, `fixes/dedupe_pass2.php`, `fixes/inspect_residuals.php`):
+  non-sampled scan of all 262 published posts across 6 defect classes — final state ALL CLEAN:
+  - (A) reasoning-dump markers outside code blocks: 0 — 4 initial hits were FALSE POSITIVES
+    (AI-agent articles using "self-correction" as topic content); marker list scoped to real
+    dump phrases ("Self-Correction on context", "Wait, if the previous chunk" ...).
+  - (B) glyph-only paragraphs: 0 — 2 hits were `<p>—</p>` em-dash section dividers (legit
+    editorial styling), not entity spam.
+  - (C) markdown residue: 0 — the `#1320` hit was Python code comments in code-shaped
+    paragraphs (`# Covariance = ...`, entity-encoded dash rules); excluded via decoded-entity
+    code-context checks. Never was heading residue.
+  - (D) duplicated h2 within a post: 0 — 66 posts flagged; evidence-based repair:
+    pass 1 family-level similarity cut 66 near-identical sections (27 at 90-100% sim,
+    31 at 70-90%) across 25 posts while KEEPING 73 genuinely-distinct same-title sections
+    (recaps/second examples at 5-60% sim); pass 2 pairwise clustering cut 1 residual
+    71% twin (#5247 "Conclusion" x3). 146 distinct sections preserved.
+  - (E) in-content img 404s (uploads): 0. (F) leaked build filenames: 0.
+- Yoast metadesc re-asserted after every content save (known wipe gotcha).
+
+### Verified
+- Render check on every deduped post (#5247/#5113/#5482/#5133/#4566): 200 with healthy h2
+  structure. Validator gotcha documented: raw-quote regex strings in PHP single quotes break
+  parsing — use PCRE \x27/\x22 escapes or html_entity_decode before matching.
+
 ## [2.0.53] - 2026-12-08
 
 ### Added
