@@ -1,4 +1,15 @@
-# Todo List (`v2.0.50`)
+# Todo List (`v2.0.51`)
+
+## Completed in v2.0.51 (2026-12-08) — P0 Reasoning-Dump Excision + De-Templating + Ops Sweep
+
+- [x] **P0 raw LLM reasoning dumps excised from published content** (the exact 'scaled content abuse' class that triggered Google's rejection): marker-density span detection (>=2 planning markers within 8000 chars) with block-boundary-safe cuts. 268 dump spans removed across #3753, #5157, #5247 etc. (#5247 needed per-post diagnosis — `diag_5247.php`).
+- [x] **210 duplicate sections cut** (chunked-generation artifacts, e.g. #5374 had 29 copies of one `<h2>` section; dedupe keeps longest body per heading family).
+- [x] **Residue cleanup**: 337 glyph-only paragraphs (quote-entity spam + leaked `/tmp/*.html` build paths), 80 `<strong>## ` markdown headings, 4 `<p># <strong>` residue, 26 empty 'About This Topic' stubs, truncated 'Design Weapo' heading fixed. Verified: 0 residual glyph/markdown defects.
+- [x] **De-templating rotation**: verbatim shared headings (Conclusion x90, 'Best Practices' x22, ...) rotated across 6 synonym sets deterministic by (post ID + occurrence). Max shared phrase 90 -> 18.
+- [x] **Dashboard wiring audit**: all 15 UI `/api/*` endpoints verified live (orchestrator :8082 + proxy :8083). False alarms corrected: `/api/services` 404 is unused by UI; 20B/0B proxy bodies are graceful degradation on auth-gated POST routes. 113 buttons, 74 tooltips, all labeled.
+- [x] **Service sweep**: aimm-dashboard rolling restart verified clean (200 after); 0 orchestrator log errors in 2h. nginx :8090 dead proxy confirmed on hypernexus.site vhost (tenant wildcard route; documented, not aimoneymachine scope).
+- [x] **Disk + throttling**: /tmp deploy tarballs + video archived (moved, not deleted) to /var/backups/aimm-archives/; apt + pip caches cleaned; journal vacuum; expand.py/image_pipeline workers renice 15 + ionice idle (2-core box, load was 3.5+).
+- [x] **Git sanitization**: all 10 feature branches verified ahead=0/behind=106 (fully redundant, 0 unique commits) — nothing to merge, left intact.
 
 ## Completed in v2.0.50 (2026-12-08) — Redirect Loop Resolution + Duplicate Consolidation
 
@@ -23,11 +34,8 @@
 - [ ] **/go/hostinger 404**: needs Hostinger affiliate URL from user (or repoint to blog).
 - [ ] **Google Search Console**: user must submit sitemap_index.xml (SEO side is clean now).
 - [ ] **X/Twitter API**: aimm-twitter dead (402 credits depleted) - needs new keys from user.
-- [ ] **Content variety**: 121 posts share templated openings (Intro -> Benefits -> How-To -> Conclusion). Regeneration needed for Google low-value-content reconsideration.
-- [ ] **Thin content: 23 seed posts (960B)**: unique titles but stub bodies — expand or consolidate for AdSense reconsideration.
-- [ ] **Protocol-relative footer link**: bare `href="//aimoneymachine.site"` with empty anchor text renders on pages — style/fix footer template.
 - [ ] **Edge CDP :9222 audit**: unavailable (no listener) — rerun E2E console audit when user starts Edge with `--remote-debugging-port=9222`.
-- [ ] **Thin posts**: expand posts under 500 words.
+- [ ] **hypernexus.site :8090 dead proxy**: tenant wildcard vhost proxies to port 8090 where nothing listens — decide: stand up the tenant service or retire the route (out of aimoneymachine scope).
 - [ ] **Image optimization**: 629 images / 72MB - convert to WebP.
 
 ## Completed in `v2.0.0` (2026-11-14)

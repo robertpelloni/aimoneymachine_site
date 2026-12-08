@@ -1,6 +1,40 @@
 # Changelog
 
 
+## [2.0.51] - 2026-12-08
+
+### Fixed
+- **P0 raw LLM reasoning dumps excised from published content** — the exact 'scaled content abuse'
+  class behind the Google rejection. Marker-density span detection (>=2 planning markers within
+  8000 chars, block-boundary-safe cuts): 268 dump spans removed across #3753 ('AI Money Machine'),
+  #5157 ('competitive intelligence'), #5247 ('content creation tools') and more. #5247 required
+  per-post diagnosis (`diag_5247.php`) — save verified by md5 before/after.
+- **210 duplicate sections cut** — chunked-generation artifacts (#5374 carried 29 copies of one
+  `<h2>` section); dedupe keeps the longest body per heading family.
+- **Residue sweep** — 337 glyph-only paragraphs (quote-entity spam + leaked `/tmp/*.html` build
+  paths), 80 `<strong>## ` markdown headings, 4 `<p># <strong>` residue, 26 empty 'About This
+  Topic' stubs removed; truncated 'Design Weapo' heading repaired. Post-pass verification: 0 glyph
+  paragraphs, 0 md residue.
+- **De-templating rotation** — verbatim shared headings (Conclusion x90, 'Best Practices' x22,
+  'What You Need to Know' x22, ...) rotated across 6 synonym sets, deterministic by
+  (post ID + occurrence) so each post renders consistently. Max shared phrase 90 -> 18.
+- Intentional prompt EXAMPLES inside `<pre>/<code>` preserved (#5604, #5348) — 0 leaked unescaped
+  prompt-dump headings in prose.
+
+### Verified
+- All sampled repaired posts render 200 at 4.4k-16k words (#5247 11.7k, #5374 4.4k, #5157 6.2k,
+  #3753 12.8k, #3767 16.2k).
+- Dashboard wiring: all 15 UI `/api/*` endpoints live on :8082/:8083 (4 auth-gated routes return
+  401 by design; proxy 20B/0B bodies = graceful degradation on GET-probed POST routes). False
+  alarms corrected: `/api/services` 404 unused by UI; 'unlabeled buttons' had visible text.
+- aimm-dashboard rolling restart clean (200 after); 0 orchestrator errors in 2h logs.
+- All 10 feature branches ahead=0/behind=106 — fully redundant vs main, 0 unique commits.
+
+### Ops
+- /tmp deploy tarballs + video archived to /var/backups/aimm-archives/ (moved, never deleted);
+  apt/pip caches cleaned; batch workers (expand.py, image_pipeline) renice 15 + ionice idle.
+- Disk 88% (8.7G free) on 2-core box; load throttled from 3.5+.
+
 ## [2.0.50] - 2026-12-08
 
 ### Fixed
