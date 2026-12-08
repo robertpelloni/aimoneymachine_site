@@ -46,11 +46,13 @@ def audit_routes():
             start = time.time()
             with urllib.request.urlopen(req, timeout=15) as r:
                 elapsed = time.time() - start
-                body = r.read(50000).decode("utf-8", errors="replace")
+                body = r.read(50000).decode(
+                    "utf-8", errors="replace")
                 issues = []
                 if r.status >= 400:
                     issues.append(f"HTTP {r.status}")
-                if "Content generation failed" in body:
+                if ("Content generation failed"
+                        in body):
                     issues.append("BROKEN_CONTENT")
                 if ("Fatal error" in body
                         or "Parse error" in body):
@@ -114,8 +116,10 @@ def audit_interactive():
             with urllib.request.urlopen(req, timeout=15) as r:
                 print(f"  [OK] {path} -> {r.url[:60]}")
         except urllib.error.HTTPError as e:
-            loc = (e.headers.get("Location", "?")[:60]
-                   if e.code in (301, 302) else "")
+            loc = ""
+            if e.code in (301, 302):
+                loc = e.headers.get(
+                    "Location", "?")[:60]
             if e.code in (301, 302):
                 print(f"  [OK] {path} -> {loc}")
             else:
