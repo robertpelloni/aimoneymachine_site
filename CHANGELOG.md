@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.0.41] - 2026-12-08
+
+### Added
+- **E-E-A-T signals** for Google quality assessment:
+  - Author bylines with expertise attribution on 397 posts ("AI Money Machine Research Team")
+  - Reading time estimates (200 words/min) displayed on each post
+  - Published + last-updated dates for content freshness signals
+  - JSON-LD Article schema (mu-plugin: eeat-schema.php) for Google rich results
+  - Schema includes: headline, author, publisher, datePublished, dateModified, wordCount, timeRequired, image
+
+### Verified
+- JSON-LD schema renders on live posts
+- Author byline visible on 397/403 posts
+- Homepage 200 (0.33s), Sitemap 200
+
 ## [2.0.40] - 2026-12-08
 
 ### Fixed
