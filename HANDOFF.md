@@ -33,7 +33,7 @@ Always: (a) pull real slugs from wp_posts, (b) use curl -sL when checking render
 
 ---
 
-# SESSION HANDOFF — 2026-12-08 (Content Quality Overhaul for Google Rejection)
+## SESSION HANDOFF — 2026-12-08 (Content Quality Overhaul for Google Rejection)
 
 ## What was done this session (v2.0.22 → v2.0.40)
 
