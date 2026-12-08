@@ -37,6 +37,17 @@ Google rejected the site for low-value content. Root causes identified and fixed
 - All 15 /go/ redirects returning 302
 - Disk: 89% (8.5G free) — big consumers are project code (bobsgameweb 6.9G, tormentnexus 6.2G) and gemma model (2.9G)
 
+
+### Critical Gotcha: wp_update_post Wipes Yoast Meta
+When calling `wp_update_post()` to modify `post_content`, Yoast SEO meta fields (`_yoast_wpseo_metadesc`) can get wiped if not explicitly passed. **Always re-save meta after `wp_update_post`** or use `wp_update_post` with the meta fields included. This caused meta descriptions to drop from 403 to 14 after a bulk content edit.
+
+### Final State (v2.0.44)
+- 403/403 meta descriptions, 403/403 featured images, 403/403 internal links
+- 399/403 affiliate disclosures, 397/403 author bylines, 306/403 affiliate links
+- ALL 12 AI cliche patterns CLEAN, ALL LLM artifacts CLEAN
+- All 13 services active, site 200 in 0.2s
+- JSON-LD Article schema active via mu-plugin (eeat-schema.php)
+
 ### What's Next
 1. **Google Search Console** — submit sitemap for re-indexing after content changes
 2. **Content regeneration** — remaining posts could benefit from varied sentence structures beyond pattern replacement
