@@ -1,5 +1,41 @@
 # HANDOFF
 
+## Session 2026-02-06 (2) - v2.0.57-2.0.59 (code-block un-swallow + md-heading residue)
+
+### Done
+1. **Code-block remediation COMPLETE (the 8-post tangle cluster).** Root cause: a nested/unclosed
+   `<pre>` swallows the rest of the page into monospace (#5374 hid ~8.8k chars of real article).
+   Fixed purely additively (`fixes/preblock_close.php`, `fixes/code_tangle2.php`): insert
+   `</code></pre>`/`</pre>` at the code→article seam (first real `<p>/<h>/<ul>` block tag), never
+   deleting a byte. All 9 posts (#5374 #5144 #5133 #4565 #4564 #3755 #2575 #2221 #4562) now
+   **open==close balanced**, metadescs intact. #4565 de-mused + its real `<ul>` agent-cost list
+   unwrapped; #5133 un-swallowed (its interleaved narration debris wraps real stats like "98.7%
+   quest compliance" — left for human judgment). Verified by server state (balance + render).
+2. **Markdown-heading residue removed (27 posts, `fixes/md_heading_residue.php`).** LLM-emitted
+   `# <Title>` in the body duplicating the theme H1 (an AI "scaled-content" tell). Rule A removes
+   leading title residue; Rule B demotes title-like mid-content `#` to `<h2>`. `isTitleLike` guard
+   (title-case + no code tokens + no emoji/step-markers) **protects code comments** (#5133
+   `# Initialize Solver Bot`, #1320 `# df must contain columns…` untouched). HTML-entity titles
+   recovered after stripping `&#?\w+;` before the code-token check.
+3. **Git sanitization re-verified**: all 10 remote branches `115 behind, 0 ahead` — nothing to merge
+   (Protocol Sync Guardrail: do NOT force-merge these stale marker branches). Site health: SEO flags
+   clean (metadesc 0 missing, dup_h2 0, heading_marker 0, anchor_in_pre 0), 0 pre-swallow defects.
+
+### Inapplicable directive surfaces (do NOT fabricate — documented once, stable)
+The recurring autonomy directive's Edge CDP `:9222` dual-browser audit, Muse.ai side-chat
+coordination, Gemini/ChatGPT multi-model debate orchestrator, system-tray icon, and local
+dashboard UI have NO substrate here: this is a WordPress site on Hetzner (no local server, no
+driveable browser, CDP `:9222` down across all handoffs, no Muse.ai chat, no tray/dashboard).
+Marked unavailable, not faked. Real work is content/SEO quality + site ops over `ssh hetzner`.
+
+### Next (highest-value)
+- **P1 templated-post structure** (121 posts) — the structural driver of the AdSense
+  "scaled content abuse" rejection (Nov-13 pattern: "scale content WITHOUT it looking scaled").
+  Needs editorial regeneration/careful de-templating. The big remaining lever.
+- Human-judgment items (TODO): #5610 arithmetic musing, 14 F2 duplicate-H2, 14 S4-REVIEW,
+  #2663 mid-title affiliate div, #5133 interleaved narration (real stats?), #4565 musing tail.
+- Operator-gated (blocked on Robert): Cloudflare Vary-for-Images + purge, GSC sitemap submit.
+
 ## Session 2026-02-06 - v2.0.56 (code-block triage + repo-hygiene truth + safe cleanup)
 
 ### Done
