@@ -1,5 +1,41 @@
 # HANDOFF
 
+## Session 2026-02-06 - v2.0.56 (code-block triage + repo-hygiene truth + safe cleanup)
+
+### Done
+1. **Code-block corruption triage** (the 9 pre-balance posts flagged v2.0.55): full raw
+   inspection via `/tmp/praw.php`. They are NOT literal-`<pre>`-in-prose false positives —
+   most are real broken blocks with **prose bleed** (real sentences stuck inside `<pre>`),
+   **LLM narration nested in code spans** (#5133/#4565 — the pre-mask in the v2.0.55 E5 pass
+   deliberately skipped code interiors, leaving this class), nested/misplaced tags. Precise
+   per-post classification + fix method is in `TODO.md` P0. These need editorial per-post
+   surgery — blind regex would cut real code or real prose. Deferred to the careful pass.
+2. **Safe-only cleanup applied** (`fixes/preblock_safe.php`, provably non-destructive):
+   removed 2 orphan `</pre>` closes (#5144, #4562) — inert stray tags that cannot swallow
+   content. Reports (never touches) unclosed opens. Dry-run-first as always.
+3. **Repo-hygiene truth**: the remote's 10 "feature branches" (twitter/linkedin/social/
+   go-module/jules/dependabot) are ALL `ahead:0 behind:112` — zero unique commits, everything
+   already in main. Nothing to merge.
+
+### Critical governance findings (for successors + the autonomy directive)
+- **DO NOT BLIND-MERGE STALE BRANCHES.** AGENTS.md "Protocol Sync Guardrail" (added after TWO
+  repo wipes: ddc #277, Simply-Love-SM5 #336) records that force-merging stale/empty marker
+  branches over a full project wiped it. The generic "merge ALL feature branches recursively"
+  instruction, applied literally to `ahead:0 behind:112` branches, would re-trigger exactly
+  that. The mandate is ALREADY satisfied (0 unique work to merge). Tree-check every branch
+  before any merge (guardrail rule 1); post-merge tree-check before push (rule 2).
+- **Capability honesty**: this directive references MS Edge CDP `:9222` driving, Muse.ai side-chat
+  coordination, Gemini/ChatGPT multi-model debate, a system-tray icon, and a local dashboard UI.
+  **None of these exist in this harness** (this is a WordPress site on a Hetzner host; CDP `:9222`
+  is noted down in prior handoffs; there is no Muse.ai, no multi-model orchestrator, no tray, no
+  local dashboard). Per fleet rules I did NOT fake any of it. The status report is real; the
+  browser/multi-model sections are honestly marked unavailable rather than fabricated.
+
+### State
+- v2.0.55 narration excision verified clean (metadesc intact, narration gone on all samples).
+- Open (in TODO.md): careful code-block pass (9 posts), second-order narration-in-code, CF image
+  delivery (USER action), thin posts, dead /go/chatgpt/ redirect, 14 S4-REVIEW + 14 F2 H2s.
+
 ## Session 2026-02-06 - v2.0.55 (LLM writer-musing / narration excision)
 
 ### What was done

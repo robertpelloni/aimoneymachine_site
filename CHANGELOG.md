@@ -1,6 +1,27 @@
 # Changelog
 
 
+## [2.0.56] - 2026-02-06
+
+### Fixed
+- **Safe code-block integrity** (`fixes/preblock_safe.php`): removed 2 orphan `</pre>` closes
+  (#5144, #4562) — provably non-destructive (a stray close cannot swallow content). Reports
+  unclosed opens for the careful pass without touching them.
+
+### Changed
+- **Code-block corruption triaged** (9 posts): raw inspection proved these are tangled
+  `<pre>` blocks with prose bleed + LLM narration nested in code spans, not harmless literal
+  tags. Precise per-post fix plan in `TODO.md` P0. Deferred to editorial per-post surgery
+  (blind regex would cut real code/prose).
+- **Repo hygiene verified**: 10 remote feature branches all `ahead:0 behind:112` (0 unique
+  commits). Nothing to merge; blind merge would violate the AGENTS.md Protocol Sync Guardrail
+  (records two prior repo wipes from that exact behavior).
+
+### Notes
+- Capability honesty: the standing autonomy directive references Edge CDP :9222 / Muse.ai /
+  multi-model debate / system tray / local dashboard — none present in this harness. Marked
+  unavailable rather than fabricated. See HANDOFF v2.0.56.
+
 ## [2.0.55] - 2026-02-06
 
 ### Fixed
