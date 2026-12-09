@@ -418,3 +418,12 @@
 - **Safety gates (dry-run context review caught real hazards):** (1) 4 posts QUOTE these clichés as examples in articles about AI writing (#5604, #5331, #5108, #222) — replacing there would rewrite the quoted examples and corrupt those articles, so they're excluded wholesale; (2) heading text (<h1>-<h6>) is masked/protected so no SEO-sensitive title is silently changed (#2221 "Unlock the Power of AI" heading preserved). Verified post-apply: filler counts drop to the preserved examples only.
 ### Notes
 - **Deliberately NOT done:** \`game-changer\` (118x) — swapping it for one other word just trades one repeated buzzword for another; the real fix is per-context variety (editorial judgment, tracked in TODO). \`furthermore\`/\`moreover\` are legitimate English transitions (left).
+
+## [2.0.63] - 2026-02-06
+### Fixed
+- **Post #5453 fully repaired (3 defects, all verified):**
+  1. **Swallowed heading** — the outer <h2> "Future Trends: The Next Evolution of AI in Networking" never closed after its heading text, so it swallowed body <p>s, <h3>s and an inner <h2>Conclusion up to a shared </h2> (3,341-char inner). Fixed with a single count-guarded insertion closing the outer <h2> after its heading text. Now a clean 53-char H2 + a proper separate "Conclusion:" H2.
+  2. **Duplicate H2** + **3. leaked AI writing-scaffold** — one bounded excision (\`fixes/fix_5453_scaffold.php\`) removed 3,651 chars of leaked writing-process (SEO Optimization Considerations / Keywords / Meta Description / Readability / Engaging Hook / Drafting the content / the Title:-Hook:-Section 1-5: outline / "Here is the complete blog post, expanded from the outline…"). That block contained the duplicate <h2>Stop Firefighting… title. Boundaries: author-bio </div></div></div> -> [scaffold] -> real <h2>Stop Firefighting… article. Invariant-checked (author-bio + real article preserved; all scaffold labels gone).
+  - Verified: #5453 now 30 H2s, 0 duplicates, max H2 inner 105 chars, metadesc intact.
+### Tooling
+- \`fixes/fix_5453.php\` (swallowed-heading split + dup review), \`fixes/fix_5453_scaffold.php\` (bounded scaffold excision with invariant checks).
