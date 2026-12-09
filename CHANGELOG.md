@@ -401,3 +401,12 @@
 
 ### Security
 - API key vault management reviewed. aimm-freellm unit file keys noted for rotation (pending).
+
+## [2.0.61] - 2026-02-06
+### Fixed
+- **THIN-STUB RETIREMENT (with a caught near-miss).** Script `fixes/unpublish_stubs.php` gracefully unpublishes empty stub posts to **draft** (non-destructive, restorable) so they leave the index/sitemap rather than sit as low-value thin content. **The first version had a BUG in its body-word counter**: a nested-div regex (`<div class=author-bio.*?</div>\\s*</div>`) over-matched and swallowed real content — reporting a 13,915-word article (#2811) as \`14 words\`. Verifying before applying caught it: reliable full-content word counts showed **only #4563 is genuinely empty (17 words, prose=7)**; #2811/#2787/#1853/#1455 are real 6k-14k-word articles the buggy regex mangled. Fixed bodyWords() to a safe line-based cut (drop only the contiguous author-bio/disclosure lines), re-verified, and unpublished ONLY #4563. Published 264 -> 263.
+### Lessons
+- **VERIFY BEFORE APPLYING destructive-ish ops (esp. content removal):** this nearly unpublished 4 real articles because the scanner's word-count regex was buggy. Dry-run numbers must be independently verified (full-content word count + content fingerprint) before any unpublish/delete. A regex that strips boilerplate must be tested against a KNOWN-large post to prove it doesn't over-match; nested-div content cannot be cut with a naive `.*?</div>`.
+
+### Fixed
+- (get_the_title -> get_post()->post_title to clear a false-positive Intelephense stub warning; the WP function works at runtime, but property access is linter-clean.)
