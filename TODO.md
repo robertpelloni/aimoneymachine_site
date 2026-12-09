@@ -10,11 +10,11 @@ the page into a monospace block) and hide real prose inside code. **Do NOT blind
 these** — inspection showed prose bleed + LLM narration interwoven with code, so the
 code/prose boundary is editorial. Cut only after per-post read (session standing rule).
 
-**STATUS v2.0.57:** **7 of 9 resolved.** #4562 + #5144 orphan `</pre>` removed (v2.0.56).
-**6 un-swallowed by additive close** at the code→article seam (non-lossy, verified
-open==close + metadesc intact) via `fixes/preblock_close.php`: **#5374, #5144, #4564,
-#3755, #2575, #2221**. **2 remain** (#5133, #4565) — narration-in-code, need span
-deletion (see P0 second-order below). Per-post diagnosis preserved under each id.
+**STATUS v2.0.58 (COMPLETE):** **8 of 9 fully resolved.** #4562 orphan `</pre>` removed (v2.0.56).
+**6 un-swallowed by additive close** (v2.0.57): **#5374, #5144, #4564, #3755, #2575, #2221**.
+**2 finished (v2.0.58):** #5133 un-swallowed (real "Beyond the Village" section restored);
+#4565 de-mused + `<ul>` cost list unwrapped. **Remaining residuals (cosmetic/low, see below):**
+#5133 interleaved narration debris (needs human call on embedded stats), #4565 tiny musing tail.
 
 Per-post classification (evidence: `/tmp/praw.php` dumps):
 - **#5374** — `<pre><code>` prompt template; real prose bleeds in at the tail ("…filtration
@@ -23,13 +23,15 @@ Per-post classification (evidence: `/tmp/praw.php` dumps):
   center…` narrative paragraph is stuck INSIDE the first block. Restore `</pre>`, lift the
   narrative out. (Orphan `</pre>` already removed v2.0.56.)
 - **#5133** — raw `<pre><code>` wrapping LLM writing-process narration ("Let's write the case
-  study…Wait, the previous section ended with…"). This is the S1/S5 narration class but nested
-  in a code span my pre-mask skipped. **v2.0.57: close NOT applicable** (the "code" is narration).
-  **Fix: DELETE the narration span.** REMAINS.
-- **#4565** — raw `<pre>` around authoring meta-notes ("let's just use lists for simplicity…").
-  Same narration-in-code class + a real backtick-wrapped `<ul>` cost list. **v2.0.57: close NOT
-  applicable** (naive `<table>` boundary would wrongly split it). **Fix: DELETE the narration,
-  UNWRAP the `<ul>`.** REMAINS.
+  study…Wait, the previous section ended with…") INTERLEAVED with real stats/code. **v2.0.58:
+  un-swallowed** (additive close before "Beyond the Village" — real article section restored).
+  **RESIDUAL:** the narration debris stays (it wraps real stats like "98.7% quest compliance",
+  "14 unique relationship connections") — needs human judgment whether those stats are real
+  before deleting the span.
+- **#4565** — raw `<pre>` around authoring meta-notes ("let's just use lists for simplicity…")
+  + a real backtick-wrapped `<ul>` cost list. **v2.0.58: FIXED** — deleted the musing + `<pre>`
+  open + backtick residue, unwrapped the `<ul>` cost list (verified intact). **RESIDUAL:** tiny
+  "if implied by `<p>` or" musing tail before the list (cosmetic).
 - **#4564** — `sheep_shearer.js` quest code with "Part 3: The Living Server…" prose bleed at the
   tail. Close at code end, lift the section intro out.
 - **#3755** — Go `package main` snippet, mostly intact; verify `func NewAgent` truncation is

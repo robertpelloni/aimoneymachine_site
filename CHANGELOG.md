@@ -1,6 +1,35 @@
 # Changelog
 
 
+## [2.0.58] - 2026-02-06
+
+### Fixed
+- **Finished the last 2 code-block tangles** (`fixes/code_tangle2.php`), completing the 8-post
+  pre-block remediation (v2.0.56-2.0.58):
+  - **#5133** — inserted `</code></pre>` before the real section heading "Beyond the Village…",
+    un-swallowing the whole "Rook's Rest was a controlled burn…" article section (was hidden in
+    a monospace block). Balanced (9/9). The writer-narration debris ("Formulas?… Let's write the
+    case study… Wait, the previous section…") is **interleaved with real stats** ("98.7% quest
+    compliance", "14 unique relationship connections") — left in place for human judgment before
+    any deletion (residual, flagged).
+  - **#4565** — deleted the writer-musing line ("let's just use lists for simplicity… Actually, a
+    structured breakdown is better here") + the swallow-culprit `<pre>` open + markdown-backtick
+    residue, exposing the real `<ul>` agent-cost list ("Director Agent (Planner): 1 call to Claude
+    Haiku…") as clean HTML. Balanced (16/16). Cost list verified intact.
+
+### Residuals (documented, low-priority)
+- **#5133** interleaved narration debris (needs human call on whether the embedded stats are real).
+- **#4565** tiny "if implied by `<p>` or" musing tail before the cost list (cosmetic).
+
+### Gotchas & Lessons
+- **"Narration-in-code" splits into two sub-classes.** Where narration is a clean leading span
+  (#4565) it can be deleted + the real content unwrapped. Where it's **interleaved** with real
+  content (#5133), only additive un-swallow is safe — cutting risks removing real stats; leave for
+  human judgment. Distinguish before choosing delete vs close.
+- **`strpos` on a recurring phrase finds the first occurrence, not the edited one.** Verify edits by
+  a unique anchor near the change (e.g. the exact cost-list line), not a word that repeats ("Director
+  Agent" appears in both a prose paragraph and the cost list).
+
 ## [2.0.57] - 2026-02-06
 
 ### Fixed
