@@ -1,6 +1,30 @@
 # Changelog
 
 
+## [2.0.59] - 2026-02-06
+
+### Fixed
+- **Removed markdown-heading residue (an AI "scaled-content" tell).** Many posts opened with an
+  LLM-emitted `# <Title>` in the body that duplicated the theme H1 (sometimes `<p># **Title**</p>`,
+  sometimes bare `# Title</p>` with an orphan close); #5357 carried 6 near-duplicate title variants.
+  `fixes/md_heading_residue.php` (27 posts):
+  - **Rule A** — leading `#`-title residue at content start → **removed** (theme H1 already carries
+    the title; non-lossy).
+  - **Rule B** — mid-content title-like `#` lines → demoted to `<h2>` (text preserved).
+  Code regions are masked first and an `isTitleLike` guard (title-case + long + no code tokens + no
+  emoji/step-markers) **rejects Python/etc code comments** — e.g. #5133 `# Initialize Solver Bot`,
+  #1320 `# df must contain columns: rsi, macd…` / `# 4️⃣ Raw Kelly fractions` were correctly left
+  untouched. Metadescs intact.
+
+### Gotchas & Lessons
+- **Markdown `#` at line-start is a mix of real heading residue AND code comments.** Never convert
+  blindly: mask `<pre>/<code>`, then require a title-case/no-code-token guard. A v1 without the guard
+  would have turned `# df must contain columns: rsi, macd…` into an `<h2>` (verified caught).
+- **HTML entities (`&#8217;`, `&#38;`) contain `;`** — a code-token guard keyed on `;` will reject
+  legitimate titles with entities. Strip entities (`&#?\w+;`) before the code-token check.
+- **Code comments that live outside `<pre>/<code>`** (raw markdown-backtick code) leak through
+  code-region masking. The title-case guard is the backstop, not the mask alone.
+
 ## [2.0.58] - 2026-02-06
 
 ### Fixed
