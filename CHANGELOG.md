@@ -1,6 +1,29 @@
 # Changelog
 
 
+## [2.0.55] - 2026-02-06
+
+### Fixed
+- **LLM writer-musing / narration excision** (`fixes/final_narr.php`): removed the last
+  class of AI-generation residue — the "Got it, let's tackle this. First, the user wants…"
+  writer-planning paragraphs and "Wait let me check…" deliberation runs that leaked into
+  reader-visible prose (the primary AdSense scaled-content-abuse surface).
+  - **E3** whole musing-paragraph delete (prefix-anchored + narration-marker gate so real
+    prose can never match); handles entity apostrophes (`’`/`'`) and `<strong` debris.
+  - **E5** loose-text narration-run delete (pre/code-masked, bounded at block-tag edges,
+    two-sentence meta gate keeps quoted dialogue safe).
+  - **D1–D3** anchored "Got it/Wait let's" paragraph deletes; **C** "Wait let me check, FACT,
+    right?" -> "FACT." (fact preserved); **A** reasoning blob + stray `<pre>` removal.
+  - **E2** closes dangling `<pre>/<code>` before widget divs (content end).
+  - **E4** truncates narration appended inside headings.
+- **20 posts saved**; metadesc re-asserted after every save (no Yoast wipe — verified).
+
+### Notes
+- Regex safety: literal `'` must never appear inside a single-quoted PHP regex string (splits
+  the string into `string | constant | string`, passes `php -l`, breaks at runtime). Use
+  `'`/`’` entities or `\x27`/`\x{2019}` escapes. `preg_replace_callback` returns
+  `null` on compile failure — guard before propagating to `$c` (would blank every post).
+
 ## [2.0.54] - 2026-12-08
 
 ### Fixed

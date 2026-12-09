@@ -1,5 +1,40 @@
 # HANDOFF
 
+## Session 2026-02-06 - v2.0.55 (LLM writer-musing / narration excision)
+
+### What was done
+1. **`fixes/final_narr.php`** removed the last AI-generation narration class: writer-planning
+   paragraphs ("Got it, let's tackle this. First, the user wants a 3000+ word guide...") and
+   deliberation runs ("Wait let me check, FACT, right?") that leaked into reader-visible prose.
+   20 posts saved. metadesc re-asserted + verified intact on all sampled posts (no Yoast wipe).
+   Classes: E3 (whole musing `<p>`, prefix-anchored + meta gate), E5 (loose narration run,
+   pre/code-masked, block-tag-bounded, 2-sentence meta gate), D1-D3 (anchored paragraphs),
+   C (fact-preserving "Wait let me check, FACT, right?" -> "FACT."), A (blob + stray `<pre>`),
+   E2 (close dangling `<pre>/<code>`), E4 (narration-in-heading truncate).
+
+### HARNESS-GOTCHA (critical, cost 3 debug cycles)
+- **Literal `'` inside a single-quoted PHP regex string is a silent parse split.** `'…(?:'|…)'`
+  becomes `string | constant | string`; `php -l` PASSES but the constant is undefined at runtime
+  and the regex is wrong. Use `'`/`'` entities or `\x27`/`\x{2019}` escapes ONLY.
+- **`preg_replace_callback` returns `null` on compile failure.** Assigning it to `$c` blanks the
+  post. This made every post falsely "would save"; `--apply` would have wiped the whole site.
+  Guard: `if ($new === null || $new === $c) break;`. Dry-run-first discipline caught it before
+  any write — the single most important reason to always dry-run bulk content edits.
+- Bounded tempered-dot repeats `(?:(?!</pre>)[\s\S]){0,3000}` can exceed PCRE compile size
+  ("regular expression is too large"); unbounded `*?` compiles fine. Prefer `*?` + block-bound.
+
+### Left for HUMAN review (do NOT auto-cut)
+1. **#5610 arithmetic musing blob** (offset ~58167): "Wait no wait the table's last column... Oh!
+   So 6% annual dividend growth for PG..." — genuinely INTERTWINED with a real `<tr>` table row
+   (Procter & Gamble / 6% / 2.5% / $75), `<em>` multiplication markup (53 <em> $75 = markdown
+   `*`), and a legit AT&T worked example. Auto-cut would destroy the table. Needs editorial pass.
+2. **9 posts with pre-balance mismatch** (pre-existing, NOT introduced here — identical to the
+   pre-edit list): #5374 2/1, #5144 7/6, #5133 9/8, #4565 17/16, #4564 28/27, #4562 27/28,
+   #3755 9/8, #2575 25/23, #2221 13/12. Literal/truncated `<pre>` in code samples. E2 only
+   closes dangling opens before widget divs or content end; the rest need per-post inspection.
+3. **14 S4-REVIEW items** + **~14 F2 judgment-case duplicate H2s** (from earlier passes) — see
+   prior session notes. Title variants on #5247/#1766 already retitled (T1).
+
 ## Session 2026-12-08 (f) - v2.0.54 (full-site validation + residual dedupe)
 
 ### What was done
