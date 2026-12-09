@@ -1,6 +1,35 @@
 # Changelog
 
 
+## [2.0.60] - 2026-02-06
+
+### Scoping finding (corrects the old estimate)
+- **The "121 templated posts" estimate was wrong.** Cross-post sentence analysis: **117,226 distinct
+  sentences** (content is largely unique) vs only **9 sentences shared by ≥8 posts**. The heavy AI
+  boilerplate is a **~22-post cluster** (ids 237,236,233,229,228,227,226,222,212,207,204,201,199,198,
+  188,172,164,152,110,103,240,114) sharing one template. The 198-post affiliate-disclosure lines are
+  standard compliance boilerplate (fine). So the real de-templating target is ~22 posts, not 121.
+
+### Fixed
+- **De-templated the 22-post AI boilerplate cluster** (`fixes/de_template.php`, 23 posts). Each shared
+  three byte-identical filler elements — intro ("If you're a business owner, developer, or tech
+  enthusiast…"), a canned 4-step block ("1. Research: … 4. Optimize: …"), conclusion ("By embracing
+  this technology thoughtfully and strategically…") — removed (exact-match only, apostrophe-variant
+  safe, no fuzzy). Topic body ("What Matters Here / AI for photography…") preserved; metadescs intact.
+  Steps block is HTML-structured (`<strong>Research</strong>: …<br />`) so its pattern is tag-tolerant.
+
+### Residuals
+- 1 boilerplate *variant* phrase survives (exact-match can't catch rewordings); 1 pre-existing `<strong>`
+  orphan-close in #237 (harmless, not introduced here).
+
+### Gotchas & Lessons
+- **Measure boilerplate at the SENTENCE level across all posts before concluding content is templated.**
+  Identical-H2-skeleton clustering showed 0 duplicates (headings differ per post); the real tell was
+  repeated filler sentences. Different signal, different fix.
+- **Boilerplate blocks wrapped in HTML (`<strong>`, `<br />`) defeat plain-text regex.** Inspect the RAW
+  markup (not `strip_tags`) before writing the removal pattern — the steps block was invisible to a
+  plain `steps: 1. Research…` regex until the `<strong>`/`<br />` structure was accounted for.
+
 ## [2.0.59] - 2026-02-06
 
 ### Fixed
