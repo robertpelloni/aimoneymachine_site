@@ -353,3 +353,31 @@ When calling `wp_update_post()` to modify `post_content`, Yoast SEO meta fields 
 3. **Twitter API** — credential renewal needed
 4. **Disk cleanup** — 2.9GB gemma GGUF is the biggest single target (referenced by Modelfile)
 5. **E-E-A-T signals** — add author expertise, real examples, citations to posts
+
+---
+
+## Session Update — v2.0.56 → v2.0.61 (2026-02-06)
+
+### What was done
+1. **v2.0.56-58 — `<pre>` block un-swallow (additive-only).** 9 posts had broken unclosed `<pre>/<code>` blocks swallowing real article text (worst: #5374 hid ~8,800 chars). Fixed by inserting `</code></pre>` at the code→article seam (never deleting — blind cuts destroy real code). All 9 now `<pre>`-balanced, metadescs intact.
+2. **v2.0.59 — markdown-heading residue.** Removed "# Title" AI-tell lines from 27 posts (title-case/code-token guard + HTML-entity `;` fix). Python code comments left intact.
+3. **v2.0.60 — de-templating.** Corrected a wrong "~121 templated posts" estimate to a real **22-post cluster** sharing one byte-identical AI filler template (intro + canned 4-step block + conclusion). Removed the shared boilerplate from 23 posts (HTML `<strong>`/`<br/>`-tolerant regex). Compliance disclosure lines (198 posts) kept.
+4. **v2.0.61 — retire empty thin stub + CAUGHT A NEAR-MISS.** `fixes/unpublish_stubs.php` unpublishes empty stubs to draft. **Its first word-count regex was buggy** (nested-div over-match reported a 13,915-word article #2811 as "14 words"). Verified before applying → only **#4563** is genuinely empty (17 words); #2811/#2787/#1853/#1455 are real 6k-14k-word posts. Fixed the counter (safe line-based cut), unpublished ONLY #4563. Published 264 → 263.
+
+### Current state
+- **263 published posts**, site healthy, 13 services active.
+- Clean across the board: 0 missing metadesc, 0 duplicate H2s, 0 pre-swallow defects, 0 headline markdown residue, 0 shared boilerplate, 0 empty stubs.
+- **Thin content is NOT widespread** (median ~12,600 words/post). The only empty post (#4563) is retired.
+- `/go/chatgpt/` is NOT dead (302→chatgpt.com→200); minor issue is it targets the homepage not the pricing URL and has no affiliate ID (P2, cosmetic/monetization nit).
+
+### Key lessons (do not repeat these mistakes)
+- **VERIFY dry-run numbers independently before ANY content removal.** The buggy word-count regex nearly unpublished 4 real articles. Confirm with full-content word count + a content fingerprint before unpublishing/deleting.
+- **Boilerplate-stripping regexes must be tested against a KNOWN-large post** to prove they don't over-match. Nested-div content can't be cut with a naive `.*?</div>`.
+- **Inspect RAW markup (not strip_tags) before writing removal patterns** — HTML `<strong>`/`<br/>` wrapping defeats plain-text regex.
+- PHP regex: never literal apostrophes in single-quoted strings; always null-guard `preg_replace_callback` (PCRE failure returns null and can blank a post); `html_entity_decode` before code-token guards (entities contain `;`).
+- Fix scripts: write locally, `php -l`, `scp` to `/tmp`, dry-run then `--apply`, re-assert Yoast `_yoast_wpseo_metadesc` after `wp_update_post()`.
+
+### What's next (in priority order)
+1. **Content editing (human/LLM judgment):** the 23 de-templated posts are boilerplate-free but still formulaic AI drafts; real rewriting is not a regex job. ~14 dup-H2 judgment cases + 14 S4-REVIEW items remain.
+2. **Operator-gated (needs Robert):** enable Cloudflare "Vary for Images" + purge uploads cache (WebP not active at edge — biggest remaining SEO/perf lever); submit sitemap in Google Search Console.
+3. **P2:** point `/go/chatgpt/` at a real affiliate URL with a tracking ID (currently a bare homepage redirect).

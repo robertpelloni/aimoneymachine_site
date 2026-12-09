@@ -57,3 +57,25 @@
 - [ ] Google Search Console submission and monitoring
 - [ ] Email list building (Buttondown/ConvertKit integration)
 - [ ] Social proof and backlink acquisition
+
+---
+
+## Phase 4: Content Quality & AdSense Compliance (`v2.0.55` – `v2.0.61`) — CURRENT
+
+> **Context:** The live product is the WordPress site **aimoneymachine.site** (Hetzner). The active goal is overcoming a Google AdSense **"low-value content / scaled content abuse"** rejection by making the content genuinely useful and non-templated. This supersedes the earlier platform-automation vision above.
+
+### Complete
+- [x] LLM-artifact purge (reasoning dumps, model tags, markdown residue, CSS/glyph corruption, 12 AI-cliché patterns)
+- [x] `aimm-redirects.json` single-source redirect map (142 entries, 0 loops)
+- [x] Yoast as sole Article/Breadcrumb schema emitter (custom emitters removed)
+- [x] 235+ featured images regenerated; affiliate `/go/*` redirects live (1,232 links / 16 programs)
+- [x] `<pre>` block un-swallow (9 posts), markdown-heading removal (27), de-templating (22-post cluster), empty-stub retirement (#4563)
+
+### In progress / next
+- [ ] **Content rewriting (human/LLM judgment)** — de-templated posts are boilerplate-free but still formulaic; real rewriting is the biggest remaining AdSense lever (not regex-fixable)
+- [ ] **Operator-gated:** Cloudflare "Vary for Images" + uploads cache purge (WebP not active at edge); GSC sitemap submission
+- [ ] E-E-A-T depth: author expertise, real examples, citations (partially started)
+- [ ] P2: real affiliate URL + tracking ID for `/go/chatgpt/`
+
+### Watch
+- Disk ~88% (reclaim blocked by policy); CDP :9222 down (E2E audits blocked); X/Twitter API dead (402).
