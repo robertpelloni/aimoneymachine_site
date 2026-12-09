@@ -67,3 +67,14 @@ origin-side (v2.0.53) but the edge still serves stale JPEG. No CF API creds on t
 - Thin posts (<500 words) expansion.
 - Dead `/go/chatgpt/` affiliate redirect.
 - 14 S4-REVIEW items + ~14 F2 judgment-case duplicate H2s (earlier passes) await editorial call.
+
+## Content-quality status (v2.0.60 — the AdSense "scaled content" surface)
+The feared "121 templated posts" was a bad estimate. Cross-post sentence analysis: **117,226 distinct
+sentences** (content largely unique); heavy boilerplate was only a **22-post AI-template cluster**
+(intro + canned 4-step block + conclusion), now de-templated (`fixes/de_template.php`). The 198-post
+affiliate disclosure is standard compliance boilerplate (keep). Remaining content-quality work is
+judgment/editorial, not structural:
+- #5133 interleaved narration wraps real stats ("98.7% quest compliance") — human call before cutting.
+- #5610 arithmetic musing; #4565 musing tail; #2663 mid-title affiliate div.
+- These22 posts, even de-templated, remain formulaic AI drafts; genuine value-add would need
+  human/LLM rewrite (the real remaining AdSense lever if reconsideration still fails).
