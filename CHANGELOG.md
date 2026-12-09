@@ -410,3 +410,11 @@
 
 ### Fixed
 - (get_the_title -> get_post()->post_title to clear a false-positive Intelephense stub warning; the WP function works at runtime, but property access is linter-clean.)
+
+## [2.0.62] - 2026-02-06
+### Fixed
+- **Safe AI-cliché de-formulaic pass** (\`fixes/decliche.php\`): 36 filler-cliché phrase replacements across 27 posts, restricted to true meaning-preserving synonyms that read naturally in any context:
+  \`delve into\`->\`explore\`, \`navigate the complexities of\`->\`work through the complexities of\`, \`unlock the power of\`->\`use the power of\`, \`in the ever-evolving\`->\`in the evolving\`, \`let's dive into\`->\`let's look at\`, etc. (apostrophe-aware).
+- **Safety gates (dry-run context review caught real hazards):** (1) 4 posts QUOTE these clichés as examples in articles about AI writing (#5604, #5331, #5108, #222) — replacing there would rewrite the quoted examples and corrupt those articles, so they're excluded wholesale; (2) heading text (<h1>-<h6>) is masked/protected so no SEO-sensitive title is silently changed (#2221 "Unlock the Power of AI" heading preserved). Verified post-apply: filler counts drop to the preserved examples only.
+### Notes
+- **Deliberately NOT done:** \`game-changer\` (118x) — swapping it for one other word just trades one repeated buzzword for another; the real fix is per-context variety (editorial judgment, tracked in TODO). \`furthermore\`/\`moreover\` are legitimate English transitions (left).
