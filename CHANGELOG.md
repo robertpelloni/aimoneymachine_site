@@ -1,6 +1,35 @@
 # Changelog
 
 
+## [2.0.57] - 2026-02-06
+
+### Fixed
+- **Un-swallowed 6 posts whose nested/unclosed `<pre>` swallowed real content (rendering defect).**
+  `fixes/preblock_close.php` inserts `</code></pre>`/`</pre>` purely at the code→article seam — **non-lossy
+  by construction: it only adds a close tag, never deletes a byte**. The code samples are PHP/Python/Go/
+  prompt-text and never contain a literal `<p>/<h>/<ul>/<div>` as code, so the first such opening tag after
+  an unclosed open reliably marks where real article HTML resumes. Fixed + verified balanced (open==close):
+  **#5374** (hidden ~8.8k chars of Layer-1/filtering/SME-brief content un-hidden), **#5144** (2 unclosed
+  MATH_TUTOR blocks; the "Welcome to the nerve center" narrative un-swallowed), **#4564** (Part-3
+  scripting-engine section un-swallowed), **#3755** (outer nested `<pre>` closed after inner Go block),
+  **#2575** (2 unclosed; rec-engine section un-swallowed), **#2221** (lambda block closed). Metadescs intact.
+- Boundary tooling verified the seam for every post before applying (tail-in-code / article-start probe);
+  two posts rejected as unsafe for a close tag:
+  - **#5133 / #4565** — their `<pre><code>` content is genuinely **LLM writer narration** (e.g. "let's just
+    use lists for simplicity… Actually, a structured breakdown is better here"), not code. A close tag would
+    leave the narration visible; these need the narration span **deleted** (careful pass), so the additive
+    close deliberately skips them.
+  - **#4565** also has a backtick-quoted `<table>` mention mid-prose that a naive block-tag boundary would
+    wrongly treat as a real table — guarded against.
+
+### Gotchas & Lessons
+- **Additive-only un-swallow is the safe pattern for tangled `<pre>` blocks.** Where code/prose interleave
+  and the seam is ambiguous, inserting a close at the first real article block tag can never lose content.
+- **Verify every auto-placed boundary before applying.** Two of eight looked mechanically fine but were
+  wrong at the seam (narration-in-code; a backtick-quoted `<table>`).
+- **A block-tag boundary must ignore inline tags** (`<strong>`, `<em>`, `<code>`) — those legitimately
+  appear inside code (e.g. prompt templates use `<strong>Outline:</strong>`).
+
 ## [2.0.56] - 2026-02-06
 
 ### Fixed

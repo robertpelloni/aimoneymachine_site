@@ -10,6 +10,12 @@ the page into a monospace block) and hide real prose inside code. **Do NOT blind
 these** — inspection showed prose bleed + LLM narration interwoven with code, so the
 code/prose boundary is editorial. Cut only after per-post read (session standing rule).
 
+**STATUS v2.0.57:** **7 of 9 resolved.** #4562 + #5144 orphan `</pre>` removed (v2.0.56).
+**6 un-swallowed by additive close** at the code→article seam (non-lossy, verified
+open==close + metadesc intact) via `fixes/preblock_close.php`: **#5374, #5144, #4564,
+#3755, #2575, #2221**. **2 remain** (#5133, #4565) — narration-in-code, need span
+deletion (see P0 second-order below). Per-post diagnosis preserved under each id.
+
 Per-post classification (evidence: `/tmp/praw.php` dumps):
 - **#5374** — `<pre><code>` prompt template; real prose bleeds in at the tail ("…filtration
   and AI analysis"). Close at the `</code></pre>` boundary, lift the bled prose out.
@@ -18,9 +24,12 @@ Per-post classification (evidence: `/tmp/praw.php` dumps):
   narrative out. (Orphan `</pre>` already removed v2.0.56.)
 - **#5133** — raw `<pre><code>` wrapping LLM writing-process narration ("Let's write the case
   study…Wait, the previous section ended with…"). This is the S1/S5 narration class but nested
-  in a code span my pre-mask skipped. Delete narration, keep the real code example.
+  in a code span my pre-mask skipped. **v2.0.57: close NOT applicable** (the "code" is narration).
+  **Fix: DELETE the narration span.** REMAINS.
 - **#4565** — raw `<pre>` around authoring meta-notes ("let's just use lists for simplicity…").
-  Same narration-in-code class; decide keep-as-example vs delete.
+  Same narration-in-code class + a real backtick-wrapped `<ul>` cost list. **v2.0.57: close NOT
+  applicable** (naive `<table>` boundary would wrongly split it). **Fix: DELETE the narration,
+  UNWRAP the `<ul>`.** REMAINS.
 - **#4564** — `sheep_shearer.js` quest code with "Part 3: The Living Server…" prose bleed at the
   tail. Close at code end, lift the section intro out.
 - **#3755** — Go `package main` snippet, mostly intact; verify `func NewAgent` truncation is
