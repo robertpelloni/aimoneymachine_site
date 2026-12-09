@@ -78,3 +78,31 @@ judgment/editorial, not structural:
 - #5610 arithmetic musing; #4565 musing tail; #2663 mid-title affiliate div.
 - These22 posts, even de-templated, remain formulaic AI drafts; genuine value-add would need
   human/LLM rewrite (the real remaining AdSense lever if reconsideration still fails).
+
+## Content-QA Gate — findings (2026-02-06, release 2.0.61)
+Consolidated multi-class QA (`fixes/final_qa.php`, `fixes/scaffold_scan.php`) over 263 posts.
+
+### Needs careful human/LLM repair (do NOT blind-regex — session has been burned by content cuts)
+- **#6158** — leaked AI planning + self-reasoning scaffold (~chars 7600-13100, interleaved with real
+  article). Contains "- h3 <topic>:" plan bullets + internal monologue ("I have token budget plenty.
+  Should not state weird continuation…") + unescaped `<code>`/`<p>` tag mentions that SWALLOW content.
+  Isolated: the only post with this artifact (`scaffold_scan` = 1). Excise the leaked block by hand,
+  preserving the real H1 intro + the article body after char ~13100.
+- **#5453** — swallowed heading: the H2 "Future Trends: The Next Evolution of AI in Networking…"
+  absorbed body text + several subheadings into one giant heading. Needs a heading-split repair
+  (restore proper H2/H3 structure).
+
+### Candidates for careful rephrase (context-sensitive, not blind replace)
+- **AI-cliché stragglers** (`final_qa`): ~200 strong tells — "game-changer" (118), "let's dive in"
+  (50), "delve into" (30), "unlock the power", "in the ever-evolving". Rephrase in context.
+- **NOT actionable:** "furthermore," (689) / "moreover," (34) are legitimate English transitions — leave.
+
+### False positives / benign (no action)
+- **43 "markdown-heading residue"** flagged by `final_qa` are mostly **Python code comments** inside
+  code blocks (`# Initialize Solver Bot`, `# PPO surrogate loss` in #5133/#5609). These are real code;
+  correctly left intact (the v2.0.59 pass's code-token guard excludes them). `final_qa`'s markdown
+  regex lacks that guard — its count is inflated.
+- **125 unbalanced strong/em tags** are off-by-one orphans; browsers auto-close them. Benign.
+
+### Fixed this release
+- 23 empty `<p>` removed across 9 posts (`fixes/fix_empty_p.php`).
