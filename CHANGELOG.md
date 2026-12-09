@@ -427,3 +427,11 @@
   - Verified: #5453 now 30 H2s, 0 duplicates, max H2 inner 105 chars, metadesc intact.
 ### Tooling
 - \`fixes/fix_5453.php\` (swallowed-heading split + dup review), \`fixes/fix_5453_scaffold.php\` (bounded scaffold excision with invariant checks).
+
+## [2.0.64] - 2026-02-06
+### Fixed
+- **Post #6158 main leaked-scaffold excised + render swallow stopped:**
+  1. **Main scaffold removed** (\`fixes/fix_6158_scaffold.php\`, 5,754 chars) — the AI's leaked plan + self-reasoning between the real intro (H1 "Best Local LLM Models for Automation" + author-bio + disclosure) and the real body (<h2>Bonus Appendix: A Practical Implementation Blueprint…>): the "Appendix: Build a Local LLM Automation Stack…" heading (headed only the plan), the "- h3 <topic>:" plan bullets, cost scratch-work, and the "I have token budget plenty. Should not state weird continuation…" reasoning. Invariant-gated; real intro + body + metadesc verified intact.
+  2. **Render swallow stopped** (\`fixes/fix_6158_code.php\`) — a leaked writing-note had a literal unescaped "<code>" ("Avoid <code> since only listed tags") with no close, rendering the rest of the post as inline code. Escaped to &lt;code&gt;; code open/close now 0/0.
+### Remaining (tracked in TODO)
+- **#6158 still has FURTHER leaked planning/reasoning blocks** (e.g. the "I'll outline in detail with char estimates: 1 Intro 600, 2 Day 1-3 2000…" outline near char ~41350). This post is pervasively AI-scaffold-contaminated (multiple scattered blocks), unlike the cleanly-bounded #5453. Needs thorough multi-block careful excision or editorial review — NOT a single regex. Deferred to avoid rushed surgery.

@@ -106,3 +106,16 @@ Consolidated multi-class QA (`fixes/final_qa.php`, `fixes/scaffold_scan.php`) ov
 
 ### Fixed this release
 - 23 empty `<p>` removed across 9 posts (`fixes/fix_empty_p.php`).
+
+## #6158 — PERVASIVE leaked AI planning/reasoning (needs thorough careful cleanup)
+Main scaffold (5,754 chars) removed in v2.0.64 + render swallow fixed. BUT #6158 has MULTIPLE
+scattered leaked planning/reasoning blocks (this post is heavily AI-scaffold-contaminated):
+- ~char 41350+: the "I'll outline in detail with char estimates: 1 Intro 600, 2 Day 1-3 2000 …
+  12 Selection scorecard 1800, Total ~25k" outline + "I'll start drafting mentally with quality"
+  + "Opening: …" / "Day 1-3: …" drafting notes + markup self-instructions.
+- Possibly others further in (scan for self-referential markers: "I can have multiple h2",
+  "to be safe", "char estimates", "I'll outline", "drafting mentally", "avoid unsupported",
+  "don't invent", planning-notes about structure).
+These are NOT article prose. Full cleanup = find each block's real-content boundaries and excise
+(same discipline as fix_5453_scaffold.php), or hand to an editor. Do NOT blind-regex — blocks are
+interleaved with real article text.
